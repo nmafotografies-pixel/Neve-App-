@@ -1,0 +1,29 @@
+{
+ "name": "Migraine Diary",
+ "short_name": "My Diary",
+ "description": "Migraine, mood and medicine diary",
+ "start_url": "./#today",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#fbf2ef",
+ "theme_color": "#fbe4e4",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
