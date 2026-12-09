@@ -455,7 +455,7 @@ function doseInfo(id){const m=medById(id);if(!m)return null;const now=new Date()
 
 /* saving */
 let tSave;
-function save(msg){persist();render();toast(msg||'Saved')}
+function save(msg){persist();toast(msg||'Saved');render()}
 function persist(){try{localStorage.setItem(K,JSON.stringify(S));const d=dk(new Date());if(localStorage.getItem(K+'-snapday')!==d){localStorage.setItem(K+'-snap',JSON.stringify(S));localStorage.setItem(K+'-snapday',d)}}catch(e){$('#status').textContent='Could not save on this phone: storage is full or blocked.'}}
 
 /* navigation */
@@ -711,7 +711,11 @@ $('#mm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(d.med!==undefined){if(a){(a.doses??=[]).push({m:d.med,t:nowT()});}mmStep='home';return save('Medicine saved')}
   if(d.rel!==undefined)return finish(d.rel)});
 
-function render(){renderToday();renderDiary();renderInsights();renderMidas();renderMeds();renderLabs();renderAppt();fillMedSelect();renderMM()}
+function showErr(where,e){console.error(e);let b=$('#errBox');if(!b){b=document.createElement('div');b.id='errBox';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:40;background:#fff3f3;color:#7a1f2b;border:2px solid #b02e4a;border-radius:16px;padding:10px 14px;font:600 14px Nunito,sans-serif';document.body.appendChild(b)}
+  b.textContent='Something went wrong ('+where+': '+(e&&e.message||e)+'). Please send a screenshot of this to Claude.';}
+function safe(fn,name){try{fn()}catch(e){showErr(name,e)}}
+window.addEventListener('error',e=>showErr('page',e.error||e.message));
+function render(){safe(renderToday,'today');safe(renderDiary,'diary');safe(renderInsights,'insights');safe(renderMidas,'midas');safe(renderMeds,'meds');safe(renderLabs,'labs');safe(renderAppt,'appt');fillMedSelect();renderMM()}
 
 /* events */
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='attack'&&!editId)loadAttack(null);show(b.dataset.go)});
