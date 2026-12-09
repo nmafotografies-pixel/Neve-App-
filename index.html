@@ -150,6 +150,15 @@ section:not([hidden]){animation:enter .28s ease-out}@keyframes enter{from{opacit
 .drk button{min-height:44px;min-width:44px;border-radius:50%;background:var(--card);font-size:20px;font-weight:800;padding:0}
 .drk .plus{background:var(--acc);color:var(--accInk)}
 .pgrid.light button{background:light-dark(#fff,rgba(0,0,0,.25));color:var(--ink);border:1px solid var(--line);min-height:52px;font-size:20px}
+.ml{display:grid;gap:8px}
+.mrow{display:flex;align-items:center;gap:10px;background:light-dark(rgba(255,255,255,.8),rgba(0,0,0,.22));border-radius:18px;padding:8px 8px 8px 10px;border:2px solid transparent}
+.mrow .pi{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--pc)}.mrow .pi svg{width:18px;height:18px}
+.mrow .tx{flex:1;min-width:0;line-height:1.25}.mrow .tx strong{display:block}.mrow .tx span{font-size:13px;color:var(--mute)}
+.mrow button{min-height:44px;border-radius:999px;padding:0 14px;font-weight:800;flex:none}
+.mrow .take{background:var(--acc);color:var(--accInk)}.mrow .sk{background:transparent;color:var(--mute);padding:0 8px;font-weight:600}
+.mrow.done{opacity:.8}.mrow.done .tx strong{text-decoration:line-through;text-decoration-color:var(--acc)}
+.mrow.late{border-color:var(--pain)}.mrow.late .tx span{color:var(--pain);font-weight:700}
+.missbox{background:light-dark(#fff0f2,#3a1d24);border:2px solid var(--pain);border-radius:22px;padding:14px;margin-top:12px}
 #toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 #toast.on{opacity:1}
 /* migraine mode: near-black, dim, huge targets */
@@ -167,9 +176,9 @@ section:not([hidden]){animation:enter .28s ease-out}@keyframes enter{from{opacit
 <main>
 <section data-v="today">
   <div class="hero"><div><p class="mute" id="todayLbl" style="margin:0"></p><h1 id="hi">Migraine diary</h1><p class="bubble" id="bubble"></p><p id="status">Loading…</p><button type="button" class="btn" id="instBtn" hidden style="width:auto;padding:0 20px;margin-top:10px;min-height:44px">Install app</button></div><div id="mascot" aria-hidden="true"></div></div>
-  <div id="liveBanner"></div>
+  <div id="liveBanner"></div><div id="missNow"></div>
   <div class="card" id="quick" style="margin-top:14px"><h2>Today</h2><p class="mute" style="margin:0">Tap each medicine once you've taken it.</p><p class="f" id="l-qMood" style="margin-top:4px">Your mood today</p><div class="moodrow" id="qMood" role="group" aria-labelledby="l-qMood"></div><div class="moodkey" aria-hidden="true"><span>very low</span><span>steady</span><span>very high</span></div>
-    <p class="f" style="margin-top:16px">Medicine</p><div class="qk" id="qk"></div><p class="f" style="margin-top:16px">Water and coffee today</p><div class="qk" id="drinks"></div>
+    <p class="f" style="margin-top:16px">Medicine today</p><div id="medList" class="ml"></div><div class="qk" id="qk" style="margin-top:12px"></div><p class="f" style="margin-top:16px">Water and coffee today</p><div class="qk" id="drinks"></div>
     <p class="mute" id="wxLine" style="margin:10px 0 0"></p>
     <p class="mute" id="cycleLine" style="margin:10px 0 0"></p><div id="heads"></div></div>
   <button class="hotbtn" id="goMM" style="margin-top:14px">I have a migraine now</button>
@@ -292,11 +301,12 @@ section:not([hidden]){animation:enter .28s ease-out}@keyframes enter{from{opacit
     <div><label class="f" for="mGap">Min hours between doses</label><input type="number" id="mGap" min="0" max="48" step="0.5" inputmode="decimal" placeholder="from leaflet"></div></div>
     <div class="row"><div><label class="f" for="mStock">Tablets left now</label><input type="number" id="mStock" min="0" max="2000" inputmode="numeric" placeholder="optional"></div>
     <div><label class="f" for="mPer">Tablets per dose</label><input type="number" id="mPer" min="0.5" max="10" step="0.5" inputmode="decimal" placeholder="1"></div></div>
-    <label class="f" for="mTimes">Times a day (for daily medicines)</label><select id="mTimes"><option value="1">Once a day</option><option value="2">Twice a day (morning, evening)</option><option value="3">Three times a day</option><option value="4">Four times a day</option></select>
+    <label class="f" for="mTimes">Times a day (for daily medicines)</label><select id="mTimes"><option value="1">Once a day</option><option value="2">Twice a day (morning, evening)</option><option value="3">Three times a day</option><option value="4">Four times a day</option></select><div class="row" id="mSlotTimes" style="flex-wrap:wrap"></div><p class="mute" style="margin:6px 0 0">For daily medicines: the time you usually take each dose.</p>
     <p class="mute" style="margin:8px 0 0">Copy these from the leaflet or your doctor's instructions. The diary only reminds you of the limits you enter.</p>
     <button class="btn" type="submit">Add medicine</button>
   </form>
-  <div class="card"><h2>Saved</h2><div class="list" id="mList"></div></div>
+  <div class="card"><h2>Saved</h2><div class="list" id="mList"></div>
+    <label class="f" for="mCheck">Remind me about missed doses from</label><input type="time" id="mCheck" value="22:00"><p class="mute" style="margin:6px 0 0">After this time, the Today screen lists any daily medicine you haven’t ticked. Anything left unticked is asked about again the next morning.</p></div>
   <div class="card"><h2>Blood tests</h2><p class="mute" style="margin:0">Write down blood test results for your medicines, so your doctor can see them all together.</p>
     <div class="row"><div><label class="f" for="lDate">Date</label><input type="date" id="lDate"></div><div><label class="f" for="lVal">Result (mmol/L)</label><input type="number" id="lVal" step="0.01" min="0" max="5" inputmode="decimal" aria-describedby="lErr"></div></div>
     <p class="err" id="lErr" hidden>Please add the date and the result.</p>
@@ -346,6 +356,7 @@ const dk=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
 const pd=k=>{const[y,m,d]=k.slice(0,10).split('-').map(Number);return new Date(y,m-1,d)};
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const nowT=()=>{const d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes())};
+const addMin=(hm,n)=>{const[h,m]=hm.split(':').map(Number);const t=Math.min(23*60+59,h*60+m+n);return p2(Math.floor(t/60))+':'+p2(t%60)};
 const nowDT=()=>dk(new Date())+'T'+nowT();
 const fmtD=k=>pd(k).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -406,7 +417,8 @@ const one=id=>vals(id)[0]||'';
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
 const wl=d=>d&&d.waterL!=null&&d.waterL!==''?+d.waterL:d&&d.water!=null&&d.water!==''?Math.round(d.water*25)/100:null;
 const SLOTN={2:['morning','evening'],3:['morning','afternoon','evening']};
-const slots=m=>{const n=Math.max(1,parseInt(m.times)||1);return n===1?[{key:m.id,label:m.name}]:Array.from({length:n},(_,i)=>({key:m.id+'@'+(i+1),label:m.name+' '+(SLOTN[n]?SLOTN[n][i]:'dose '+(i+1))}))};
+const DEFT={1:['09:00'],2:['08:00','20:00'],3:['08:00','14:00','20:00'],4:['08:00','12:00','16:00','20:00']};
+const slots=m=>{const n=Math.max(1,parseInt(m.times)||1);const tt=k=>(m.slotTimes&&m.slotTimes[k])||(DEFT[n]||[])[k]||'';return n===1?[{key:m.id,label:m.name,time:tt(0),m}]:Array.from({length:n},(_,i)=>({key:m.id+'@'+(i+1),label:m.name+' '+(SLOTN[n]?SLOTN[n][i]:'dose '+(i+1)),time:tt(i),m}))};
 const hasSlot=(d,key)=>{const a=(d&&d.daily)||[];return a.includes(key)||(key.endsWith('@1')&&a.includes(key.slice(0,-2)))};
 const medById=id=>S.meds.find(m=>m.id===id);
 const medLbl=id=>{if(!id)return 'Unlisted medicine';const m=medById(id);return m?m.name+(m.dose?' '+m.dose:''):'Removed medicine'};
@@ -518,8 +530,17 @@ function renderToday(){const t=new Date();$('#todayLbl').textContent=t.toLocaleD
    $('#week').innerHTML=`<div class="stats">${row(migD,migD===1?'migraine day':'migraine days')}${row(mTop?esc(m7l(mTop[0])):'–','mood most days')}${row(tot2?Math.round(tk2/tot2*100)+'%':'–','medicine ticked on days you logged')}${row(ci+'/7','check-ins')}${row(wv.length?(wv.reduce((a,b)=>a+b,0)/wv.length).toFixed(1)+' L':'–','water a day')}${row(wAtt,wAtt===1?'attack':'attacks')}</div><p class="bubble" style="margin:10px 0 0">${migD===0?'A migraine-free week so far. Lovely.':ci>=5?'Great logging this week: that’s what makes the patterns show.':'Every check-in helps, even the quick ones.'}</p>`}
   const prev=S.meds.filter(m=>DAILY.includes(m.kind));
   const PCOL=['#f7c6d0','#fde2b8','#d9cffb','#c6ecd9','#fbe7a1','#cfe3f7'];const pill='<svg viewBox="0 0 24 24" fill="none" stroke="#3a2a2c" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.5 15.5l5-7"/></svg>',chk='<svg viewBox="0 0 24 24" fill="none" stroke="#a4545c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-  $('#qk').innerHTML=prev.flatMap(slots).map((x,i)=>{const on=hasSlot(td,x.key);return `<button type="button" data-qdaily="${esc(x.key)}" aria-pressed="${on}"><span class="pi" style="--pc:${PCOL[i%PCOL.length]}">${on?chk:pill}</span>${esc(x.label)}</button>`}).join('')+
-    `<button type="button" data-qper="1" aria-pressed="${td.per==='Period started today'}">My period started today</button><button type="button" data-qov="1" aria-pressed="${!!td.ov}">Ovulation today</button>`;
+  const hhmm=()=>nowT();const slotsAll=prev.flatMap(slots).sort((a,b)=>(a.time||'99')<(b.time||'99')?-1:1);
+  $('#medList').innerHTML=slotsAll.length?slotsAll.map((x,i)=>{const on=hasSlot(td,x.key),sk=!!(td.skipped||{})[x.key];const at=(td.dailyAt||{})[x.key];
+    const late=!on&&!sk&&x.time&&hhmm()>addMin(x.time,60);const st=on?('taken'+(at?' at '+at:'')):sk?'skipped today':late?'missed? it was due at '+x.time:(x.time?'due at '+x.time:'today');
+    return `<div class="mrow${on||sk?' done':''}${late?' late':''}"><span class="pi" style="--pc:${PCOL[i%PCOL.length]}">${on?chk:pill}</span><div class="tx"><strong>${esc(x.label)}</strong><span>${esc(st)}</span></div>${on||sk?`<button type="button" class="sk" data-undo="${esc(x.key)}">Undo</button>`:`<button type="button" class="sk" data-skipm="${esc(x.key)}">Skip</button><button type="button" class="take" data-qdaily="${esc(x.key)}">Taken</button>`}</div>`}).join(''):'<p class="mute" style="margin:0">Add your daily medicines in the Medicine tab to tick them off here.</p>';
+  $('#qk').innerHTML=`<button type="button" data-qper="1" aria-pressed="${td.per==='Period started today'}">My period started today</button><button type="button" data-qov="1" aria-pressed="${!!td.ov}">Ovulation today</button>`;
+  {const chkT=S.medCheck||'22:00';const yk=dk(addD(t,-1)),yd=S.days[yk]||{};
+   const undone=d=>slotsAll.filter(x=>!hasSlot(d,x.key)&&!(d.skipped||{})[x.key]&&!(d.missed||{})[x.key]);
+   let box='';const ty=(S.firstUse&&yk>=S.firstUse)?undone(yd):[];const tn=hhmm()>=chkT?undone(td):[];
+   if(tn.length)box+=`<div class="missbox"><h2 style="margin:0 0 4px">Before bed: anything missed?</h2><p class="mute" style="margin:0 0 8px">Not ticked yet today:</p><div class="ml">${tn.map(x=>`<div class="mrow"><div class="tx"><strong>${esc(x.label)}</strong><span>${x.time?'due at '+esc(x.time):'today'}</span></div><button type="button" class="sk" data-missm="${esc(tk+'|'+x.key)}">Missed it</button><button type="button" class="take" data-qdaily="${esc(x.key)}">Taken</button></div>`).join('')}</div></div>`;
+   if(ty.length)box+=`<div class="missbox"><h2 style="margin:0 0 4px">Yesterday</h2><p class="mute" style="margin:0 0 8px">These weren’t ticked. Did you take them?</p><div class="ml">${ty.map(x=>`<div class="mrow"><div class="tx"><strong>${esc(x.label)}</strong><span>${x.time?'due at '+esc(x.time):''}</span></div><button type="button" class="sk" data-missm="${esc(yk+'|'+x.key)}">Missed it</button><button type="button" class="take" data-yday="${esc(yk+'|'+x.key)}">Taken</button></div>`).join('')}</div></div>`;
+   $('#missNow').innerHTML=box}
   $('#cycleLine').textContent=cy.next?`Next period expected around ${cy.next.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}${cy.known?` (your cycle: about ${cy.len} days)`:' (assuming a 28-day cycle until you log two periods)'}. Migraine-prone days are 2 before to 3 after.`:'Tap “My period started today” when it starts, and the diary will predict your migraine-prone days.';
   const {pain,meds}=dayMap();let s=addD(pd(dk(t)),-34);while(s.getDay()!==1)s=addD(s,-1);
   let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<b aria-hidden="true">${x}</b>`).join('');
@@ -674,12 +695,12 @@ const midasGrade=n=>n<=5?['I','little or no disability']:n<=10?['II','mild disab
 function renderMidas(){$('#midasForm').innerHTML=MIDAS_Q.map((q,i)=>`<div class="mq"><label for="mq${i}">${i+1}. ${esc(q)}</label><input type="number" id="mq${i}" min="0" max="92" inputmode="numeric" value="0"></div>`).join('')+'<button class="btn" type="submit">Work out my score</button>';
   $('#midasRes').innerHTML=S.midas.length?S.midas.slice().reverse().map((r,i)=>{const g=midasGrade(r.score);return `<div class="item" style="margin-top:${i?8:14}px"><span><span class="score">${esc(r.score)}</span> <strong>Grade ${g[0]}</strong>, ${g[1]}<br><span class="mute">${esc(fmtD(r.date))}</span></span></div>`}).join('')+'<p class="mute" style="margin:8px 0 0">Grades: I 0–5 · II 6–10 · III 11–20 · IV 21 or more. Redo it every 3 months to see the trend.</p>':''}
 $('#midasForm').addEventListener('submit',e=>{e.preventDefault();const a=MIDAS_Q.map((q,i)=>Math.max(0,Math.min(92,parseInt($('#mq'+i).value)||0)));S.midas.push({date:dk(new Date()),a,score:a.reduce((x,y)=>x+y,0)});save('MIDAS score saved')});
-function renderLabs(){$('#lList').innerHTML=(S.labs||[]).slice().sort((a,b)=>a.date<b.date?1:-1).map(x=>`<div class="item"><span><strong>${esc(x.val)} mmol/L</strong> · ${esc(fmtD(x.date))}${x.note?`<br><span class="mute">${esc(x.note)}</span>`:''}</span><div class="acts"><button type="button" data-dellab="${esc(x.id)}">Remove</button></div></div>`).join('');
+function renderLabs(){$('#mCheck').value=S.medCheck||'22:00';$('#lList').innerHTML=(S.labs||[]).slice().sort((a,b)=>a.date<b.date?1:-1).map(x=>`<div class="item"><span><strong>${esc(x.val)} mmol/L</strong> · ${esc(fmtD(x.date))}${x.note?`<br><span class="mute">${esc(x.note)}</span>`:''}</span><div class="acts"><button type="button" data-dellab="${esc(x.id)}">Remove</button></div></div>`).join('');
   $('#lNext').value=S.labNext||'';if(!$('#lDate').value)$('#lDate').value=dk(new Date())}
 function renderAppt(){$('#apDate').value=S.appt?.date||'';$('#apWho').value=S.appt?.who||'';
   $('#qList').innerHTML=(S.qs||[]).map(q=>`<div class="item"><span style="${q.done?'text-decoration:line-through;opacity:.7':''}">${esc(q.t)}</span><div class="acts"><button type="button" data-qdone="${esc(q.id)}" aria-pressed="${!!q.done}">${q.done?'Asked ✓':'Asked?'}</button><button type="button" data-qdel="${esc(q.id)}">Remove</button></div></div>`).join('')||'<p class="mute" style="margin:8px 0 0">Nothing yet. Add things as they come to mind.</p>'}
 function renderMeds(){$('#mKind').innerHTML=KINDS.map(k=>`<option>${esc(k)}</option>`).join('');
-  $('#mList').innerHTML=S.meds.length?S.meds.map(m=>`<div class="item"><span><strong>${esc(m.name)}</strong> ${esc(m.dose||'')}<br><span class="mute">${esc(m.kind)}${+m.times>1?' · '+esc(m.times)+'× a day':''}${m.max?' · max '+esc(m.max)+' a day':''}${m.gap?' · '+esc(m.gap)+' h apart':''}</span>${(()=>{const si=stockInfo(m);return si?`<br><span class="note${si.low?' bad':''}" style="margin:0">${esc(si.txt)}${si.low?' · time to get more':''}</span>`:''})()}</span><div class="acts"><button type="button" data-limm="${esc(m.id)}">Edit</button><button type="button" data-delm="${esc(m.id)}">Remove</button></div></div>`).join(''):'<p class="mute">Add the medicines you take for migraine, both rescue and daily ones.</p>'}
+  $('#mList').innerHTML=S.meds.length?S.meds.map(m=>`<div class="item"><span><strong>${esc(m.name)}</strong> ${esc(m.dose||'')}<br><span class="mute">${esc(m.kind)}${+m.times>1?' · '+esc(m.times)+'× a day':''}${DAILY.includes(m.kind)?' · '+esc(slots(m).map(x=>x.time).filter(Boolean).join(', ')):''}${m.max?' · max '+esc(m.max)+' a day':''}${m.gap?' · '+esc(m.gap)+' h apart':''}</span>${(()=>{const si=stockInfo(m);return si?`<br><span class="note${si.low?' bad':''}" style="margin:0">${esc(si.txt)}${si.low?' · time to get more':''}</span>`:''})()}</span><div class="acts"><button type="button" data-limm="${esc(m.id)}">Edit</button><button type="button" data-delm="${esc(m.id)}">Remove</button></div></div>`).join(''):'<p class="mute">Add the medicines you take for migraine, both rescue and daily ones.</p>'}
 
 /* migraine mode */
 let mmStep='home',mmFrom=null;
@@ -741,8 +762,12 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t||t.closest('#mm'))return;const ds=t.dataset;
   if(ds.stage){cur=+ds.stage;renderStages()}
   if(ds.addstage){const l=stages.at(-1);stages.push({t:nowT(),pain:l.pain,z:[...l.z]});cur=stages.length-1;renderStages()}
-  if(ds.qdaily){const k=dk(new Date());const d=S.days[k]=S.days[k]||{};const key=ds.qdaily,on=hasSlot(d,key);const base=key.endsWith('@1')?key.slice(0,-2):null;
-    d.daily=(d.daily||[]).filter(x=>x!==key&&x!==base);if(!on)d.daily.push(key);loadDay(k);save(on?'Unticked':'Ticked')}
+  if(ds.qdaily){const k=dk(new Date());const d=S.days[k]=S.days[k]||{};const key=ds.qdaily;const base=key.endsWith('@1')?key.slice(0,-2):null;
+    d.daily=(d.daily||[]).filter(x=>x!==key&&x!==base);d.daily.push(key);(d.dailyAt??={})[key]=nowT();if(d.skipped)delete d.skipped[key];if(d.missed)delete d.missed[key];loadDay(k);save('Ticked ✓');return}
+  if(ds.undo){const k=dk(new Date());const d=S.days[k]=S.days[k]||{};const key=ds.undo;const base=key.endsWith('@1')?key.slice(0,-2):null;d.daily=(d.daily||[]).filter(x=>x!==key&&x!==base);if(d.dailyAt)delete d.dailyAt[key];if(d.skipped)delete d.skipped[key];loadDay(k);save('Undone');return}
+  if(ds.skipm){const k=dk(new Date());const d=S.days[k]=S.days[k]||{};(d.skipped??={})[ds.skipm]=true;save('Marked as skipped');return}
+  if(ds.missm){const[k,key]=ds.missm.split('|');const d=S.days[k]=S.days[k]||{};(d.missed??={})[key]=true;save('Noted as missed');return}
+  if(ds.yday){const[k,key]=ds.yday.split('|');const d=S.days[k]=S.days[k]||{};d.daily=(d.daily||[]).filter(x=>x!==key);d.daily.push(key);if(d.missed)delete d.missed[key];save('Ticked for yesterday ✓');return}
   if(ds.mmstart){openMM('pain');return}
   if(ds.fu){answerFollow(ds.fu);return}
   if(ds.drink){const k=dk(new Date());const d=S.days[k]=S.days[k]||{};const w=wl(d)??0,c=+d.caf||0;
@@ -775,16 +800,20 @@ $('#aForm').addEventListener('submit',e=>{e.preventDefault();if(!$('#aStart').va
   const i=S.attacks.findIndex(x=>x.id===a.id);if(i>=0)S.attacks[i]=a;else S.attacks.push(a);
   S.attacks.sort((x,y)=>x.start<y.start?-1:1);loadAttack(null);save('Migraine saved');show('diary');wxForAttack(S.attacks.find(x=>x.id===a.id))});
 let editMed=null;
-function editMedLimits(id){const m=medById(id);if(!m)return;editMed=id;$('#mName').value=m.name;$('#mDose').value=m.dose||'';$('#mKind').value=m.kind;$('#mMax').value=m.max||'';$('#mGap').value=m.gap||'';$('#mTimes').value=m.times||'1';const pl=pillsLeft(m);$('#mStock').value=pl??'';$('#mPer').value=m.per||'';$('#mForm .btn').textContent='Save changes';$('#mForm').scrollIntoView();$('#mMax').focus()}
+$('#mTimes').addEventListener('change',e=>slotInputs(e.target.value,slotVals()));setTimeout(()=>slotInputs($('#mTimes').value),0);
+function slotInputs(n,vals){n=Math.max(1,parseInt(n)||1);$('#mSlotTimes').innerHTML=Array.from({length:n},(_,i)=>`<div style="min-width:120px"><label class="f" for="mT${i}">${n===1?'Time':(SLOTN[n]?SLOTN[n][i][0].toUpperCase()+SLOTN[n][i].slice(1):'Dose '+(i+1))}</label><input type="time" id="mT${i}" value="${esc((vals&&vals[i])||(DEFT[n]||[])[i]||'')}"></div>`).join('')}
+const slotVals=()=>$$('#mSlotTimes input').map(x=>x.value);
+function editMedLimits(id){const m=medById(id);if(!m)return;editMed=id;$('#mName').value=m.name;$('#mDose').value=m.dose||'';$('#mKind').value=m.kind;$('#mMax').value=m.max||'';$('#mGap').value=m.gap||'';$('#mTimes').value=m.times||'1';slotInputs(m.times,m.slotTimes);const pl=pillsLeft(m);$('#mStock').value=pl??'';$('#mPer').value=m.per||'';$('#mForm .btn').textContent='Save changes';$('#mForm').scrollIntoView();$('#mMax').focus()}
 $('#mForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#mName').value.trim();if(!n){$('#mErr').hidden=false;$('#mName').focus();return}$('#mErr').hidden=true;
-  if(editMed){const mm=medById(editMed),ol=pillsLeft(mm),nv=$('#mStock').value;if(nv===''){mm.stock='';}else if(ol==null||+nv!==ol){mm.stock=nv;mm.stockAt=new Date().toISOString()}mm.per=$('#mPer').value;Object.assign(mm,{name:n,dose:$('#mDose').value.trim(),kind:$('#mKind').value,max:$('#mMax').value,gap:$('#mGap').value,times:$('#mTimes').value});editMed=null;$('#mTimes').value='1';$('#mStock').value='';$('#mPer').value='';$('#mForm .btn').textContent='Add medicine';['#mName','#mDose','#mMax','#mGap'].forEach(x=>$(x).value='');save('Medicine updated');return}
-  S.meds.push({id:uid(),name:n,dose:$('#mDose').value.trim(),kind:$('#mKind').value,max:$('#mMax').value,gap:$('#mGap').value,times:$('#mTimes').value,stock:$('#mStock').value,stockAt:new Date().toISOString(),per:$('#mPer').value});$('#mTimes').value='1';$('#mStock').value='';$('#mPer').value='';$('#mName').value='';$('#mDose').value='';$('#mMax').value='';$('#mGap').value='';save('Medicine added');loadDay($('#dDate').value||dk(new Date()))});
+  if(editMed){const mm=medById(editMed),ol=pillsLeft(mm),nv=$('#mStock').value;if(nv===''){mm.stock='';}else if(ol==null||+nv!==ol){mm.stock=nv;mm.stockAt=new Date().toISOString()}mm.per=$('#mPer').value;Object.assign(mm,{name:n,dose:$('#mDose').value.trim(),kind:$('#mKind').value,max:$('#mMax').value,gap:$('#mGap').value,times:$('#mTimes').value,slotTimes:slotVals()});editMed=null;$('#mTimes').value='1';$('#mStock').value='';$('#mPer').value='';$('#mForm .btn').textContent='Add medicine';['#mName','#mDose','#mMax','#mGap'].forEach(x=>$(x).value='');save('Medicine updated');return}
+  S.meds.push({id:uid(),name:n,dose:$('#mDose').value.trim(),kind:$('#mKind').value,max:$('#mMax').value,gap:$('#mGap').value,times:$('#mTimes').value,slotTimes:slotVals(),stock:$('#mStock').value,stockAt:new Date().toISOString(),per:$('#mPer').value});$('#mTimes').value='1';$('#mStock').value='';$('#mPer').value='';$('#mName').value='';$('#mDose').value='';$('#mMax').value='';$('#mGap').value='';save('Medicine added');loadDay($('#dDate').value||dk(new Date()))});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mm').hidden)closeMM()});
 const copy=async(txt,el)=>{try{await navigator.clipboard.writeText(txt);toast('Copied')}catch(err){if(el){el.select();toast('Selected: copy it from the menu')}else toast('Copy is not available here')}};
 $('#iCopy').addEventListener('click',()=>copy($('#iSum').value,$('#iSum')));
 let dl={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data],{type:'application/json'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return{status:'saved'}}},smp=null,askCtl=null;
 $('#lAdd').addEventListener('click',()=>{const d=$('#lDate').value,v=$('#lVal').value;if(!d||v===''){$('#lErr').hidden=false;return}$('#lErr').hidden=true;
   S.labs.push({id:uid(),date:d,val:v,note:$('#lNote').value.trim()});$('#lVal').value='';$('#lNote').value='';save('Result saved')});
+$('#mCheck').addEventListener('change',e=>{S.medCheck=e.target.value||'22:00';save('Reminder time saved')});
 $('#lNext').addEventListener('change',e=>{S.labNext=e.target.value;save(e.target.value?'Next test date saved':'Removed')});
 $('#apDate').addEventListener('change',e=>{S.appt={...S.appt,date:e.target.value};save('Appointment saved')});
 $('#apWho').addEventListener('change',e=>{S.appt={...S.appt,who:e.target.value.trim()};save('Saved')});
@@ -894,6 +923,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#pre').hidden)c
 /* start */
 if(!S.firstUse){S.firstUse=dk(new Date());try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 setTimeout(()=>wxToday(),1500);
+setInterval(()=>{if(document.visibilityState==='visible')safe(renderToday,'today')},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){wxToday();renderToday();renderMM()}});
 if(!S.meds.length&&!S.attacks.length&&!Object.keys(S.days).length)setTimeout(()=>{show('meds');const n=$('#bNote');n.textContent='Welcome! To bring your entries over, choose your backup file under “Restore from a backup file”.';$('#bFile').scrollIntoView({block:'center'})},300);
 loadDay(dk(new Date()));loadAttack(null);render();decorate();show(location.hash.slice(1));
