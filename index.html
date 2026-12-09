@@ -145,10 +145,10 @@ section:not([hidden]){animation:enter .28s ease-out}@keyframes enter{from{opacit
 #pre .sheet{background:var(--card);border-radius:28px 28px 0 0;max-height:90vh;overflow:auto;width:100%;max-width:560px;margin:0 auto;padding:20px 18px calc(24px + env(safe-area-inset-bottom));animation:up .25s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
 .entry.prew{border-color:#b9a4ef}
-.qk.dr{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .drk{display:flex;align-items:center;justify-content:space-between;gap:6px;background:light-dark(rgba(255,255,255,.75),rgba(0,0,0,.22));border-radius:18px;padding:6px 6px 6px 14px;font-weight:700}
-.drk button{min-height:44px;min-width:44px;border-radius:50%;background:var(--card);font-size:20px;font-weight:800;padding:0}
-.drk .plus{background:var(--acc);color:var(--accInk)}
+.drk>span:first-child{line-height:1.2}.drk button{min-height:44px;min-width:44px;width:44px;border-radius:50%!important;background:light-dark(#f3e3e3,rgba(255,255,255,.12))!important;color:var(--ink)!important;font-size:22px;font-weight:800;padding:0;display:grid;place-items:center}
+.drk .plus{background:var(--acc)!important;color:#fff!important}
 .pgrid.light button{background:light-dark(#fff,rgba(0,0,0,.25));color:var(--ink);border:1px solid var(--line);min-height:52px;font-size:20px}
 .ml{display:grid;gap:8px}
 .mrow{display:flex;align-items:center;gap:10px;background:light-dark(rgba(255,255,255,.8),rgba(0,0,0,.22));border-radius:18px;padding:8px 8px 8px 10px;border:2px solid transparent}
@@ -178,7 +178,7 @@ section:not([hidden]){animation:enter .28s ease-out}@keyframes enter{from{opacit
   <div class="hero"><div><p class="mute" id="todayLbl" style="margin:0"></p><h1 id="hi">Migraine diary</h1><p class="bubble" id="bubble"></p><p id="status">Loading…</p><button type="button" class="btn" id="instBtn" hidden style="width:auto;padding:0 20px;margin-top:10px;min-height:44px">Install app</button></div><div id="mascot" aria-hidden="true"></div></div>
   <div id="liveBanner"></div><div id="missNow"></div>
   <div class="card" id="quick" style="margin-top:14px"><h2>Today</h2><p class="mute" style="margin:0">Tap each medicine once you've taken it.</p><p class="f" id="l-qMood" style="margin-top:4px">Your mood today</p><div class="moodrow" id="qMood" role="group" aria-labelledby="l-qMood"></div><div class="moodkey" aria-hidden="true"><span>very low</span><span>steady</span><span>very high</span></div>
-    <p class="f" style="margin-top:16px">Medicine today</p><div id="medList" class="ml"></div><div class="qk" id="qk" style="margin-top:12px"></div><p class="f" style="margin-top:16px">Water and coffee today</p><div class="qk" id="drinks"></div>
+    <p class="f" style="margin-top:16px">Medicine today</p><div id="medList" class="ml"></div><div class="qk" id="qk" style="margin-top:12px"></div><p class="f" style="margin-top:16px">Water and coffee today</p><div class="dr" id="drinks"></div>
     <p class="mute" id="wxLine" style="margin:10px 0 0"></p>
     <p class="mute" id="cycleLine" style="margin:10px 0 0"></p><div id="heads"></div></div>
   <button class="hotbtn" id="goMM" style="margin-top:14px">I have a migraine now</button>
@@ -318,7 +318,7 @@ section:not([hidden]){animation:enter .28s ease-out}@keyframes enter{from{opacit
     <button class="btn" type="button" id="bDl" style="margin-top:4px">Download backup</button>
     <button class="ghost" type="button" id="bCopy" style="width:100%;margin-top:8px">Copy all data as text</button>
     <label class="f" for="bFile">Restore from a backup file</label><input type="file" id="bFile" accept=".json,application/json">
-    <p class="note" id="bNote" aria-live="polite"></p><button class="ghost" type="button" id="bRestore" style="width:100%;margin-top:8px" hidden>Replace my diary with this backup</button></div>
+    <p class="note" id="bNote" aria-live="polite"></p><button class="ghost" type="button" id="bRestore" style="width:100%;margin-top:8px" hidden>Add this backup to my diary</button></div>
 </section>
 </main>
 
@@ -512,7 +512,7 @@ function renderToday(){const t=new Date();$('#todayLbl').textContent=t.toLocaleD
   $('#mascot').innerHTML=mascot(ms);$('#bubble').textContent=ms==='pain'?'Rest. I’ll keep the notes: tap migraine mode when you need it.':ms==='done'?'Check-in done today. Lovely!':'How are you today? 30 seconds is all I need.';
   {const recent=(S.pre||[]).filter(p=>Date.now()-new Date(p.at)<24*3600e3&&new Date(p.at)<=new Date()).at(-1);
    $('#preNow').innerHTML=recent&&!ongoing()?`<div class="card t3" style="margin-top:12px"><h2>Warning signs today</h2><p style="margin:0">At ${esc(recent.at.slice(11,16))}: ${esc(recent.signs.join(', ').toLowerCase())}.</p><p class="mute" style="margin:6px 0 0">Be gentle with yourself: water, rest, a calm dark room. If your doctor gave you a plan for early treatment, now is the time to follow it.</p><div class="row" style="margin-top:10px"><button class="ghost" data-mmstart="1">It’s turning into a migraine</button></div></div>`:''}
-  {const w=wl(td)??0,cf=+td.caf||0;$('#drinks').className='qk dr';$('#drinks').innerHTML=`<div class="drk"><span>Water ${w.toFixed(2).replace(/\.?0+$/,'')} L</span><span style="display:flex;gap:6px"><button type="button" data-drink="w-" aria-label="Remove a glass of water">−</button><button type="button" class="plus" data-drink="w+" aria-label="Add a glass of water, 250 ml">+</button></span></div><div class="drk"><span>Coffee ${cf}</span><span style="display:flex;gap:6px"><button type="button" data-drink="c-" aria-label="Remove a coffee">−</button><button type="button" class="plus" data-drink="c+" aria-label="Add a coffee">+</button></span></div>`;}
+  {const w=wl(td)??0,cf=+td.caf||0;$('#drinks').className='dr';$('#drinks').innerHTML=`<div class="drk"><span>Water<br><strong>${w?w.toFixed(2).replace(/\.?0+$/,''):'0'} L</strong></span><span style="display:flex;gap:6px"><button type="button" data-drink="w-" aria-label="Remove a glass of water">−</button><button type="button" class="plus" data-drink="w+" aria-label="Add a glass of water, 250 ml">+</button></span></div><div class="drk"><span>Coffee<br><strong>${cf}</strong></span><span style="display:flex;gap:6px"><button type="button" data-drink="c-" aria-label="Remove a coffee">−</button><button type="button" class="plus" data-drink="c+" aria-label="Add a coffee">+</button></span></div>`;}
   {const w=(S.wx||{})[tk];$('#wxLine').textContent=w?'Weather now: '+wxTxt(w)+(w.dp!=null&&w.dp<=-3?' · pressure is dropping':''):(S.loc===false?'':'Weather and air pressure are saved automatically once you allow location.');}
   $('#preNow').insertAdjacentHTML('beforeend',followCard(false));
   moodRow('#qMood',td.m7,true);
@@ -866,10 +866,13 @@ $('#bDl').addEventListener('click',async()=>{const n=$('#bNote');if(!dl){n.textC
   catch(e){n.textContent=e?.code==='declined'?'Download cancelled.':e?.code==='host_unavailable'?'The Claude app can’t save files from here. Open this diary in Chrome to download the backup.':'Could not save the backup. Try again.'}});
 $('#bFile').addEventListener('change',async e=>{const f=e.target.files[0];const n=$('#bNote');pendingRestore=null;$('#bRestore').hidden=true;if(!f)return;
   try{const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.meds)||!Array.isArray(d.attacks)||typeof d.days!=='object')throw 0;
-    pendingRestore=d;n.textContent=`This backup has ${d.attacks.length} migraines, ${Object.keys(d.days).length} check-ins and ${d.meds.length} medicines. Restoring replaces everything in the diary now.`;$('#bRestore').hidden=false}
+    pendingRestore=d;n.textContent=`This backup has ${d.attacks.length} migraines, ${Object.keys(d.days).length} check-ins and ${d.meds.length} medicines. It will be added to what’s already in the app. Nothing you logged here is lost.`;$('#bRestore').hidden=false}
   catch(err){n.textContent='That file doesn’t look like a diary backup.'}});
-$('#bRestore').addEventListener('click',e=>{const t=e.currentTarget;if(!pendingRestore)return;if(!t.dataset.armed){t.dataset.armed=1;t.textContent='Tap again to replace my diary';setTimeout(()=>{delete t.dataset.armed;t.textContent='Replace my diary with this backup'},4000);return}
-  S=Object.assign({meds:[],days:{},attacks:[],midas:[],labs:[],qs:[],appt:{},pre:[],wx:{}},pendingRestore);pendingRestore=null;t.hidden=true;delete t.dataset.armed;$('#bNote').textContent='Diary restored.';loadDay(dk(new Date()));save('Diary restored')});
+$('#bRestore').addEventListener('click',e=>{const t=e.currentTarget;if(!pendingRestore)return;if(!t.dataset.armed){t.dataset.armed=1;t.textContent='Tap again to confirm';setTimeout(()=>{delete t.dataset.armed;t.textContent='Add this backup to my diary'},4000);return}
+  const B=Object.assign({meds:[],days:{},attacks:[],midas:[],labs:[],qs:[],appt:{},pre:[],wx:{}},pendingRestore),C=S;const byId=(a,b)=>{const m=new Map();[...(a||[]),...(b||[])].forEach(x=>m.set(x.id||JSON.stringify(x),x));return[...m.values()]};
+  const days={...B.days};for(const[k,v]of Object.entries(C.days||{}))days[k]={...(days[k]||{}),...v};
+  S=Object.assign({},B,{days,attacks:byId(B.attacks,C.attacks).sort((x,y)=>x.start<y.start?-1:1),meds:byId(B.meds,C.meds),pre:byId(B.pre,C.pre),labs:byId(B.labs,C.labs),qs:byId(B.qs,C.qs),midas:[...(B.midas||[]),...(C.midas||[])],wx:{...(B.wx||{}),...(C.wx||{})},
+    name:C.name||B.name,loc:C.loc||B.loc,firstUse:[B.firstUse,C.firstUse].filter(Boolean).sort()[0],medCheck:C.medCheck||B.medCheck,repLang:C.repLang||B.repLang});pendingRestore=null;t.hidden=true;delete t.dataset.armed;$('#bNote').textContent='Backup added to your diary.';loadDay(dk(new Date()));save('Backup added')});
 $('#bCopy').addEventListener('click',()=>copy(JSON.stringify(S,null,1)));
 
 /* cute icons on card headings and check-in parts */
