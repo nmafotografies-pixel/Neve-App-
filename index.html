@@ -416,7 +416,7 @@ const vals=id=>$$(id+' .chip[aria-pressed=true]').map(b=>b.dataset.v);
 const one=id=>vals(id)[0]||'';
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
 const wl=d=>d&&d.waterL!=null&&d.waterL!==''?+d.waterL:d&&d.water!=null&&d.water!==''?Math.round(d.water*25)/100:null;
-const SLOTN={2:['morning','evening'],3:['morning','afternoon','evening']};
+const SLOTN={2:['morning','night'],3:['morning','afternoon','evening']};
 const DEFT={1:['09:00'],2:['08:00','20:00'],3:['08:00','14:00','20:00'],4:['08:00','12:00','16:00','20:00']};
 const slots=m=>{const n=Math.max(1,parseInt(m.times)||1);const tt=k=>(m.slotTimes&&m.slotTimes[k])||(DEFT[n]||[])[k]||'';return n===1?[{key:m.id,label:m.name,time:tt(0),m}]:Array.from({length:n},(_,i)=>({key:m.id+'@'+(i+1),label:m.name+' '+(SLOTN[n]?SLOTN[n][i]:'dose '+(i+1)),time:tt(i),m}))};
 const hasSlot=(d,key)=>{const a=(d&&d.daily)||[];return a.includes(key)||(key.endsWith('@1')&&a.includes(key.slice(0,-2)))};
@@ -866,12 +866,12 @@ $('#bDl').addEventListener('click',async()=>{const n=$('#bNote');if(!dl){n.textC
   catch(e){n.textContent=e?.code==='declined'?'Download cancelled.':e?.code==='host_unavailable'?'The Claude app can’t save files from here. Open this diary in Chrome to download the backup.':'Could not save the backup. Try again.'}});
 $('#bFile').addEventListener('change',async e=>{const f=e.target.files[0];const n=$('#bNote');pendingRestore=null;$('#bRestore').hidden=true;if(!f)return;
   try{const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.meds)||!Array.isArray(d.attacks)||typeof d.days!=='object')throw 0;
-    pendingRestore=d;n.textContent=`This backup has ${d.attacks.length} migraines, ${Object.keys(d.days).length} check-ins and ${d.meds.length} medicines. It will be added to what’s already in the app. Nothing you logged here is lost.`;$('#bRestore').hidden=false}
+    pendingRestore=d;n.textContent=`This file has ${d.attacks.length} migraines, ${Object.keys(d.days).length} check-ins and ${d.meds.length} medicines. It will be added to what’s already in the app. Nothing you logged here is lost.`;$('#bRestore').hidden=false}
   catch(err){n.textContent='That file doesn’t look like a diary backup.'}});
 $('#bRestore').addEventListener('click',e=>{const t=e.currentTarget;if(!pendingRestore)return;if(!t.dataset.armed){t.dataset.armed=1;t.textContent='Tap again to confirm';setTimeout(()=>{delete t.dataset.armed;t.textContent='Add this backup to my diary'},4000);return}
   const B=Object.assign({meds:[],days:{},attacks:[],midas:[],labs:[],qs:[],appt:{},pre:[],wx:{}},pendingRestore),C=S;const byId=(a,b)=>{const m=new Map();[...(a||[]),...(b||[])].forEach(x=>m.set(x.id||JSON.stringify(x),x));return[...m.values()]};
   const days={...B.days};for(const[k,v]of Object.entries(C.days||{}))days[k]={...(days[k]||{}),...v};
-  S=Object.assign({},B,{days,attacks:byId(B.attacks,C.attacks).sort((x,y)=>x.start<y.start?-1:1),meds:byId(B.meds,C.meds),pre:byId(B.pre,C.pre),labs:byId(B.labs,C.labs),qs:byId(B.qs,C.qs),midas:[...(B.midas||[]),...(C.midas||[])],wx:{...(B.wx||{}),...(C.wx||{})},
+  S=Object.assign({},B,{replaceMeds:undefined,days,attacks:byId(B.attacks,C.attacks).sort((x,y)=>x.start<y.start?-1:1),meds:B.replaceMeds?[...B.meds.map(m=>{const o=(C.meds||[]).find(x=>x.id===m.id);return o?{...m,stock:m.stock??o.stock,stockAt:m.stockAt??o.stockAt,max:m.max||o.max,gap:m.gap||o.gap,per:m.per||o.per}:m}),...(C.meds||[]).filter(m=>!B.meds.some(x=>x.id===m.id||x.name.toLowerCase()===m.name.toLowerCase()))]:byId(B.meds,C.meds),pre:byId(B.pre,C.pre),labs:byId(B.labs,C.labs),qs:byId(B.qs,C.qs),midas:[...(B.midas||[]),...(C.midas||[])],wx:{...(B.wx||{}),...(C.wx||{})},
     name:C.name||B.name,loc:C.loc||B.loc,firstUse:[B.firstUse,C.firstUse].filter(Boolean).sort()[0],medCheck:C.medCheck||B.medCheck,repLang:C.repLang||B.repLang});pendingRestore=null;t.hidden=true;delete t.dataset.armed;$('#bNote').textContent='Backup added to your diary.';loadDay(dk(new Date()));save('Backup added')});
 $('#bCopy').addEventListener('click',()=>copy(JSON.stringify(S,null,1)));
 
