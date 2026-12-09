@@ -145,6 +145,11 @@ section:not([hidden]){animation:enter .28s ease-out}@keyframes enter{from{opacit
 #pre .sheet{background:var(--card);border-radius:28px 28px 0 0;max-height:90vh;overflow:auto;width:100%;max-width:560px;margin:0 auto;padding:20px 18px calc(24px + env(safe-area-inset-bottom));animation:up .25s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
 .entry.prew{border-color:#b9a4ef}
+.qk.dr{grid-template-columns:repeat(2,minmax(0,1fr))}
+.drk{display:flex;align-items:center;justify-content:space-between;gap:6px;background:light-dark(rgba(255,255,255,.75),rgba(0,0,0,.22));border-radius:18px;padding:6px 6px 6px 14px;font-weight:700}
+.drk button{min-height:44px;min-width:44px;border-radius:50%;background:var(--card);font-size:20px;font-weight:800;padding:0}
+.drk .plus{background:var(--acc);color:var(--accInk)}
+.pgrid.light button{background:light-dark(#fff,rgba(0,0,0,.25));color:var(--ink);border:1px solid var(--line);min-height:52px;font-size:20px}
 #toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 #toast.on{opacity:1}
 /* migraine mode: near-black, dim, huge targets */
@@ -164,7 +169,9 @@ section:not([hidden]){animation:enter .28s ease-out}@keyframes enter{from{opacit
   <div class="hero"><div><p class="mute" id="todayLbl" style="margin:0"></p><h1 id="hi">Migraine diary</h1><p class="bubble" id="bubble"></p><p id="status">Loading…</p><button type="button" class="btn" id="instBtn" hidden style="width:auto;padding:0 20px;margin-top:10px;min-height:44px">Install app</button></div><div id="mascot" aria-hidden="true"></div></div>
   <div id="liveBanner"></div>
   <div class="card" id="quick" style="margin-top:14px"><h2>Today</h2><p class="mute" style="margin:0">Tap each medicine once you've taken it.</p><p class="f" id="l-qMood" style="margin-top:4px">Your mood today</p><div class="moodrow" id="qMood" role="group" aria-labelledby="l-qMood"></div><div class="moodkey" aria-hidden="true"><span>very low</span><span>steady</span><span>very high</span></div>
-    <p class="f" style="margin-top:16px">Medicine</p><div class="qk" id="qk"></div><p class="mute" id="cycleLine" style="margin:10px 0 0"></p><div id="heads"></div></div>
+    <p class="f" style="margin-top:16px">Medicine</p><div class="qk" id="qk"></div><p class="f" style="margin-top:16px">Water and coffee today</p><div class="qk" id="drinks"></div>
+    <p class="mute" id="wxLine" style="margin:10px 0 0"></p>
+    <p class="mute" id="cycleLine" style="margin:10px 0 0"></p><div id="heads"></div></div>
   <button class="hotbtn" id="goMM" style="margin-top:14px">I have a migraine now</button>
   <button class="soft" id="goPre">I feel a migraine coming</button><div id="preNow"></div>
   <button class="link" id="goAttack">Log a past migraine in detail</button>
@@ -259,6 +266,7 @@ section:not([hidden]){animation:enter .28s ease-out}@keyframes enter{from{opacit
   <div class="card" style="margin-top:14px"><h2>Overview</h2><div class="stats" id="iStats"></div><div id="iWarn"></div></div>
   <div class="card"><h2>Where it hurts</h2><div id="iHead"></div></div>
   <div class="card"><h2>Mood</h2><div class="fig" id="moodFig" style="min-height:190px"><svg id="moodSvg" role="img" aria-label="Mood chart"></svg></div><div id="iMood"></div></div>
+  <div class="card"><h2>Weather and pressure</h2><div id="iWx"></div></div>
   <div class="card"><h2>Period and migraine</h2><div id="iCycle"></div></div>
   <div class="card"><h2>Daily medicine</h2><div id="iPrev"></div></div>
   <div class="card"><h2>Warning signs</h2><div id="iPro"></div></div>
@@ -342,9 +350,9 @@ const nowDT=()=>dk(new Date())+'T'+nowT();
 const fmtD=k=>pd(k).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let S=null;try{S=JSON.parse($('#state').textContent)}catch(e){}
-S=Object.assign({meds:[],days:{},attacks:[],midas:[],labs:[],qs:[],appt:{},pre:[]},S||{});
+S=Object.assign({meds:[],days:{},attacks:[],midas:[],labs:[],qs:[],appt:{},pre:[],wx:{}},S||{});
 const K='migraine-diary-v1';let art=null;
-try{const l=localStorage.getItem(K);if(l)S=Object.assign({meds:[],days:{},attacks:[],midas:[],labs:[],qs:[],appt:{},pre:[]},JSON.parse(l))}catch(e){}
+try{const l=localStorage.getItem(K);if(l)S=Object.assign({meds:[],days:{},attacks:[],midas:[],labs:[],qs:[],appt:{},pre:[],wx:{}},JSON.parse(l))}catch(e){}
 
 const SQ=['Poor','OK','Good'],STRESS=['1 Low','2','3','4','5 High'];
 const WX=['Sunny','Cloudy','Rain','Storm','Windy','Hot','Cold','Humid','Pressure drop','Weather change','Bright glare'];
@@ -452,7 +460,7 @@ function persist(){try{localStorage.setItem(K,JSON.stringify(S));const d=dk(new 
 
 /* navigation */
 const VIEWS=['today','attack','diary','insights','meds'];
-function show(v){if(v==='mode'){openMM();v='today'}if(!VIEWS.includes(v))v='today';
+function show(v){if(v==='mode'){openMM();v='today'}if(v==='pre'){setTimeout(()=>openPre(),50);v='today'}if(v==='checkin'){setTimeout(()=>$('#dayForm').scrollIntoView({block:'start'}),120);v='today'}if(!VIEWS.includes(v))v='today';
   $$('section[data-v]').forEach(s=>s.hidden=s.dataset.v!==v);
   $$('nav button').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   if($('#mm').hidden&&location.hash!=='#'+v)history.replaceState(null,'','#'+v);scrollTo(0,0)}
@@ -492,11 +500,15 @@ function renderToday(){const t=new Date();$('#todayLbl').textContent=t.toLocaleD
   $('#mascot').innerHTML=mascot(ms);$('#bubble').textContent=ms==='pain'?'Rest. I’ll keep the notes: tap migraine mode when you need it.':ms==='done'?'Check-in done today. Lovely!':'How are you today? 30 seconds is all I need.';
   {const recent=(S.pre||[]).filter(p=>Date.now()-new Date(p.at)<24*3600e3&&new Date(p.at)<=new Date()).at(-1);
    $('#preNow').innerHTML=recent&&!ongoing()?`<div class="card t3" style="margin-top:12px"><h2>Warning signs today</h2><p style="margin:0">At ${esc(recent.at.slice(11,16))}: ${esc(recent.signs.join(', ').toLowerCase())}.</p><p class="mute" style="margin:6px 0 0">Be gentle with yourself: water, rest, a calm dark room. If your doctor gave you a plan for early treatment, now is the time to follow it.</p><div class="row" style="margin-top:10px"><button class="ghost" data-mmstart="1">It’s turning into a migraine</button></div></div>`:''}
+  {const w=wl(td)??0,cf=+td.caf||0;$('#drinks').className='qk dr';$('#drinks').innerHTML=`<div class="drk"><span>Water ${w.toFixed(2).replace(/\.?0+$/,'')} L</span><span style="display:flex;gap:6px"><button type="button" data-drink="w-" aria-label="Remove a glass of water">−</button><button type="button" class="plus" data-drink="w+" aria-label="Add a glass of water, 250 ml">+</button></span></div><div class="drk"><span>Coffee ${cf}</span><span style="display:flex;gap:6px"><button type="button" data-drink="c-" aria-label="Remove a coffee">−</button><button type="button" class="plus" data-drink="c+" aria-label="Add a coffee">+</button></span></div>`;}
+  {const w=(S.wx||{})[tk];$('#wxLine').textContent=w?'Weather now: '+wxTxt(w)+(w.dp!=null&&w.dp<=-3?' · pressure is dropping':''):(S.loc===false?'':'Weather and air pressure are saved automatically once you allow location.');}
+  $('#preNow').insertAdjacentHTML('beforeend',followCard(false));
   moodRow('#qMood',td.m7,true);
   const heads=[];const dd=k=>Math.round((pd(k)-pd(tk))/864e5);
   if(S.appt?.date&&dd(S.appt.date)>=0&&dd(S.appt.date)<=14){const n=dd(S.appt.date),oq=(S.qs||[]).filter(q=>!q.done).length;heads.push(`${n===0?'Appointment today':n===1?'Appointment tomorrow':'Appointment in '+n+' days'}${S.appt.who?' ('+S.appt.who+')':''}${oq?` · ${oq} question${oq>1?'s':''} on your list`:''}`)}
   if(S.labNext){const n=dd(S.labNext);if(n<0)heads.push('Blood test was due '+fmtD(S.labNext));else if(n<=7)heads.push(n===0?'Blood test today':'Blood test in '+n+' day'+(n>1?'s':''))}
   S.meds.forEach(m=>{const si=stockInfo(m);if(si&&si.low)heads.push(`${m.name}: ${si.txt}. Time to get more.`)});
+  {const ref=S.lastBackup||S.firstUse;if(ref&&Math.round((pd(tk)-pd(ref))/864e5)>=30)heads.push('It’s been a while since your last backup. Go to Medicine → Download backup and keep the file in Google Drive.')}
   $('#heads').innerHTML=heads.map(h=>`<div class="warn" style="margin-top:10px">${esc(h)}</div>`).join('');
   {const wk=[...Array(7)].map((_,i)=>dk(addD(t,i-6)));const {pain:wp}=dayMap();const migD=wk.filter(k=>wp[k]).length;const wAtt=S.attacks.filter(a=>wk.includes(a.start.slice(0,10))).length;
    const ms=wk.map(k=>S.days[k]?.m7).filter(v=>v!==''&&v!=null).map(Number);const mc2={};ms.forEach(v=>mc2[v]=(mc2[v]||0)+1);const mTop=Object.entries(mc2).sort((a,b)=>b[1]-a[1])[0];
@@ -526,8 +538,8 @@ function renderDiary(){const keys=new Set(Object.keys(S.days));S.attacks.forEach
     for(const p of (S.pre||[]).filter(p=>p.at.slice(0,10)===k)){const fol=S.attacks.find(a=>preFor(a).includes(p));h+=`<div class="entry prew"><strong>Warning signs at ${esc(p.at.slice(11,16))}</strong><div>${esc(p.signs.join(', '))}</div>${p.note?`<div class="mute">${esc(p.note)}</div>`:''}<div class="mute">${fol?'A migraine followed '+esc(Math.max(0,Math.round((new Date(fol.start)-new Date(p.at))/36e5)))+' h later':'No migraine linked (yet)'}</div><div class="row" style="margin-top:8px"><button class="ghost" data-editpre="${esc(p.id)}">Edit</button></div></div>`}
     for(const a of as){const st=stagesOf(a);h+=`<div class="entry mig"><strong>Migraine · worst pain ${esc(a.pain)}/10</strong> <span class="mute">from ${esc(a.start.slice(11,16))}${a.dur!==''&&a.dur!=null?' · '+esc(a.dur)+' h':ongoing()===a?' · ongoing':' · duration not recorded'}</span>
       <div class="prog" aria-label="How it developed">${st.map((s,i)=>`<figure>${headSVG(s.z,s.pain,false,a.id+'s'+i)}<figcaption><strong>${i?'Then':'Started'} ${esc(s.t)} · ${esc(s.pain)}/10</strong><br><span class="mute">${esc(zl(s.z)||'No area marked')}</span></figcaption></figure>`).join('')}</div>
-      ${a.sym?.length?`<div class="mute">${esc(a.sym.join(', '))}</div>`:''}${signsOf(a).length?`<div class="mute">Warning signs before: ${esc(signsOf(a).join(', '))}</div>`:''}
-      ${a.doses?.length?`<div>${a.doses.map(x=>esc(medLbl(x.m)+' at '+(x.t||'?'))).join('; ')}${a.relief?' · helped: '+esc(a.relief):''}</div>`:''}
+      ${a.sym?.length?`<div class="mute">${esc(a.sym.join(', '))}</div>`:''}${signsOf(a).length?`<div class="mute">Warning signs before: ${esc(signsOf(a).join(', '))}</div>`:''}${a.weather?`<div class="mute">Weather at the start: ${esc(wxTxt(a.weather))}</div>`:''}
+      ${a.doses?.length?`<div>${a.doses.map(x=>esc(medLbl(x.m)+' at '+(x.t||'?')+(x.after&&!x.after.skip?` (pain ${x.after.before}→${x.after.pain} 2 h later)`:''))).join('; ')}${a.relief?' · helped: '+esc(a.relief):''}</div>`:''}
       ${a.help?.length?`<div class="mute">Also helped: ${esc(a.help.join(', '))}</div>`:''}${a.note?`<div class="mute">${esc(a.note)}</div>`:''}
       <div class="row" style="margin-top:8px"><button class="ghost" data-edita="${esc(a.id)}">Edit</button><button class="ghost" data-dela="${esc(a.id)}">Delete</button></div></div>`}
     if(d)h+=`<div class="entry"><strong>Check-in</strong> <span class="mute">${esc([d.sleep!=null&&d.sleep!==''?'slept '+d.sleep+' h':'',d.sq&&'sleep '+d.sq.toLowerCase(),d.stress&&'stress '+d.stress,wl(d)!=null?wl(d)+' L of water':'',d.caf!==''&&d.caf!=null?d.caf+' coffee':''].filter(Boolean).join(' · '))}</span>
@@ -571,14 +583,14 @@ function sumLines(R,L){const it=L==='it',t=(e,i)=>it?i:e,ft=a=>a.length?a.map(([
     t(`Migraine days: ${R.migDays} (${R.perM} a month) · attacks: ${R.atts}`,`Giorni con emicrania: ${R.migDays} (${R.perM} al mese) · attacchi: ${R.atts}`),
     t(`Average worst pain: ${R.avgPain}/10 · average duration: ${R.avgDur} h`,`Dolore massimo medio: ${R.avgPain}/10 · durata media: ${R.avgDur} ore`),
     t('Usually starts: ','Di solito inizia: ')+ft(R.start),t('Days with acute medicine: ','Giorni con farmaci al bisogno: ')+R.acute,
-    ...R.meds.map(m=>`- ${tr(m.name,L)}: ${m.n} ${t('doses','dosi')}${Object.keys(m.rel).length?' ('+t('helped','efficacia')+': '+Object.entries(m.rel).map(([k,v])=>tr(k,L)+' '+v).join(', ')+')':''}`),
+    ...R.meds.map(m=>`- ${tr(m.name,L)}: ${m.n} ${t('doses','dosi')}${m.fb?` · ${t('pain 2 h later','dolore dopo 2 ore')}: ${m.fb} → ${m.fa}`:''}${Object.keys(m.rel).length?' ('+t('helped','efficacia')+': '+Object.entries(m.rel).map(([k,v])=>tr(k,L)+' '+v).join(', ')+')':''}`),
     t('Common symptoms: ','Sintomi frequenti: ')+ft(R.sym),
     R.mood?t(`Mood (-3 very low to +3 very high): average ${R.mood.avg} over ${R.mood.n} days · low days ${R.mood.low} · high days ${R.mood.high} · on migraine days ${R.mood.onMig}`,`Umore (da -3 molto basso a +3 molto alto): media ${R.mood.avg} su ${R.mood.n} giorni · giorni bassi ${R.mood.low} · giorni alti ${R.mood.high} · nei giorni con emicrania ${R.mood.onMig}`):t('Mood: not logged yet','Umore: non ancora registrato'),
     t('Mood signs noticed: ','Segnali dell’umore notati: ')+ft(R.bp),t('Possible triggers noted at attacks: ','Possibili fattori scatenanti: ')+ft(R.fx),
     t(`Sleep before migraine days: ${R.sleep[0]} h, other days: ${R.sleep[1]} h`,`Sonno prima dei giorni con emicrania: ${R.sleep[0]} h, altri giorni: ${R.sleep[1]} h`),
     t('Attacks around period (-2 to +3 days): ','Attacchi intorno al ciclo (da -2 a +3 giorni): ')+(R.cycle?`${R.cycle[0]} ${t('of','su')} ${R.cycle[1]}`:t('periods not logged yet','ciclo non ancora registrato')));
   if(R.ov)out.push(t('Attacks within a day of ovulation: ','Attacchi entro un giorno dall’ovulazione: ')+`${R.ov[0]} ${t('of','su')} ${R.ov[1]}`);
-  out.push(t('Warning signs before attacks: ','Segnali premonitori: ')+ft(R.pro),...(REPPRE[0]?[t(`Warning signs logged ${REPPRE[0]} times, followed by a migraine within 2 days ${REPPRE[1]} times`+(REPPRE[2]!=null?` (on average ${REPPRE[2]} h later)`:''),`Segnali premonitori registrati ${REPPRE[0]} volte, seguiti da emicrania entro 2 giorni ${REPPRE[1]} volte`+(REPPRE[2]!=null?` (in media dopo ${REPPRE[2]} ore)`:''))]:[]),
+  out.push(t('Warning signs before attacks: ','Segnali premonitori: ')+ft(R.pro),...(REPWX&&REPWX[0]?[t(`Pressure drops of 3+ hPa: ${REPWX[0]} days, migraine that day or next ${REPWX[1]}% of the time (other days ${REPWX[2]??'–'}%)`,`Cali di pressione di 3+ hPa: ${REPWX[0]} giorni, emicrania lo stesso giorno o il successivo nel ${REPWX[1]}% dei casi (altri giorni ${REPWX[2]??'–'}%)`)]:[]),...(REPPRE[0]?[t(`Warning signs logged ${REPPRE[0]} times, followed by a migraine within 2 days ${REPPRE[1]} times`+(REPPRE[2]!=null?` (on average ${REPPRE[2]} h later)`:''),`Segnali premonitori registrati ${REPPRE[0]} volte, seguiti da emicrania entro 2 giorni ${REPPRE[1]} volte`+(REPPRE[2]!=null?` (in media dopo ${REPPRE[2]} ore)`:''))]:[]),
     'MIDAS: '+(R.midas?`${R.midas.score} (${t('grade','grado')} ${midasGrade(R.midas.score)[0]}, ${fD(R.midas.date,L)})`:t('not done yet','non ancora compilato')),
     ...R.adh.map(a=>`${a.name}${a.x>1?` (${a.x}× ${t('a day','al giorno')})`:''}: ${a.tk} ${t('of','su')} ${a.tot} ${t('doses ticked','dosi segnate')}`),
     t('Preventive medicine: ','Profilassi: ')+(R.prev||t('none listed','nessuna')),t('Other regular medicine: ','Altre terapie: ')+(R.other||t('none listed','nessuna')));
@@ -586,7 +598,7 @@ function sumLines(R,L){const it=L==='it',t=(e,i)=>it?i:e,ft=a=>a.length?a.map(([
   if(lb.length||S.labNext)out.push(t('Blood test results: ','Esami del sangue: ')+(lb.map(x=>`${fD(x.date,L)} ${x.val} mmol/L`).join(', ')||'–')+(S.labNext?` · ${t('next test','prossimo controllo')} ${fD(S.labNext,L)}`:''));
   return out}
 
-let REP=null,REPPRE=[0,0,null];
+let REP=null,REPPRE=[0,0,null],REPWX=null;
 function renderInsights(){chips('#iRange',['30 days','90 days','365 days'],range+' days',false);const c=calc(range);
   $('#iStats').innerHTML=`<div><strong>${c.migDays}</strong><span class="mute">migraine days</span></div><div><strong>${c.atts.length}</strong><span class="mute">attacks</span></div><div><strong>${c.acuteDays}</strong><span class="mute">acute medicine days</span></div><div><strong>${c.avgPain}</strong><span class="mute">average worst pain</span></div><div><strong>${c.avgDur}</strong><span class="mute">average hours</span></div><div><strong>${(c.migDays*30/range).toFixed(1)}</strong><span class="mute">migraine days a month</span></div>`;
   const per=x=>x*30/range;const trip=new Set([...(c.kindDays['Triptan']||[]),...(c.kindDays['Combination painkiller']||[])]).size;let w='';
@@ -613,6 +625,12 @@ function renderInsights(){chips('#iRange',['30 days','90 days','365 days'],range
     if(pts.length>1)g+=`<polyline points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/>`;
     pts.forEach(p=>{g+=`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${M7.find(m=>m.v===p[2]).c}" stroke="var(--card)" stroke-width="2"/>`});
     g+=`<text x="${L}" y="${H-2}" font-size="12" fill="var(--mute)">${esc(from.toLocaleDateString('en-GB',{day:'numeric',month:'short'}))}</text><text x="${W-R}" y="${H-2}" font-size="12" fill="var(--mute)" text-anchor="end">today · red = migraine</text>`;sv.innerHTML=g};moodDraw();
+  {const wd=Object.keys(S.wx||{}).filter(c.inR).sort();const drop=wd.filter(k=>S.wx[k].dp!=null&&S.wx[k].dp<=-3),other=wd.filter(k=>!(S.wx[k].dp!=null&&S.wx[k].dp<=-3));
+   const hitW=k=>c.migSet.has(k)||c.migSet.has(dk(addD(pd(k),1)));const pc=a=>a.length?Math.round(a.filter(hitW).length/a.length*100):null;
+   const hum=wd.filter(k=>S.wx[k].hum>=75);const aw=c.atts.filter(a=>a.weather);
+   $('#iWx').innerHTML=wd.length?`<div class="stats"><div><strong>${drop.length}</strong><span class="mute">days pressure dropped 3+ hPa</span></div><div><strong>${pc(drop)??'–'}${drop.length?'%':''}</strong><span class="mute">of those had a migraine that day or the next</span></div><div><strong>${pc(other)??'–'}${other.length?'%':''}</strong><span class="mute">on other days</span></div></div>
+     <p class="mute" style="margin:10px 0 0">${wd.length} day${wd.length>1?'s':''} of weather recorded${hum.length?` · humid days (75%+): migraine ${pc(hum)}% of the time`:''}${aw.length?` · average pressure change before your attacks: ${(aw.filter(a=>a.weather.dp!=null).reduce((s,a)=>s+a.weather.dp,0)/Math.max(1,aw.filter(a=>a.weather.dp!=null).length)).toFixed(1)} hPa in 24 h`:''}. The more days, the clearer this gets.</p>`:'<p class="mute" style="margin:0">Weather and air pressure are recorded automatically each day you open the app (allow location when asked). Give it a few weeks and you’ll see whether pressure drops come before your migraines.</p>';
+   REPWX=wd.length?[drop.length,pc(drop),pc(other)]:null}
   const cy=cycleInfo();const inWin=c.atts.filter(a=>cy.win.has(a.start.slice(0,10))).length;
   $('#iCycle').innerHTML=cy.starts.length?`<div class="stats"><div><strong>${c.atts.length?Math.round(inWin/c.atts.length*100)+'%':'–'}</strong><span class="mute">of attacks from 2 days before to 3 days after a period started</span></div><div><strong>${cy.known?cy.len:'–'}</strong><span class="mute">days, your average cycle</span></div><div><strong>${cy.next?esc(cy.next.toLocaleDateString('en-GB',{day:'numeric',month:'short'})):'–'}</strong><span class="mute">next period expected</span></div></div><p class="mute" style="margin:10px 0 0">If most attacks fall in this window, ask your doctor about menstrual migraine: it often has its own treatment plan.</p>`:'<p class="mute">Tap “My period started today” on the Today screen each month. After two periods you’ll see how many migraines fall around your period.</p>';
   const prevM=S.meds.filter(m=>DAILY.includes(m.kind));const lg=Object.keys(S.days).filter(c.inR);
@@ -638,13 +656,13 @@ function renderInsights(){chips('#iRange',['30 days','90 days','365 days'],range
     if(wl(d)!=null&&wl(d)<1.5)add('Under 1.5 L of water',k);if(d.scr&&(d.scr>='23:30'||d.scr<'05:00'))add('Screens after 23:30 the night before',k);if(d.per&&d.per!=='Not on my period')add('On my period',k);if(d.ov)add('Ovulation',k);if(+d.m7<=-2)add('Low mood',k);if(+d.m7>=2)add('High mood',k);if(['Moderate','Severe'].includes(d.anx))add('Anxious',k);(d.pro||[]).forEach(x=>add('Felt: '+x.toLowerCase(),k));if(+d.caf>=4)add('4 or more coffees',k)}
   const rows=Object.entries(f).filter(([,ks])=>ks.length>=2).map(([n,ks])=>({n,c:ks.length,r:ks.filter(hit).length/ks.length})).sort((a,b)=>b.r-a.r).slice(0,12);
   $('#iTrig').innerHTML=rows.length?`<p class="mute">Overall, ${(base*100).toFixed(0)}% of logged days were followed by a migraine.</p>`+rows.map(r=>`<div style="margin:10px 0"><div class="top"><span>${esc(r.n)}</span><span class="mute">${(r.r*100).toFixed(0)}% · ${r.c} days</span></div><div class="bar"><span style="width:${(r.r*100).toFixed(0)}%"></span></div></div>`).join(''):'<p class="mute">Log a couple of weeks of check-ins to see patterns here.</p>';
-  const mc={};for(const a of c.atts)for(const x of a.doses||[]){const o=(mc[x.m]??={n:0,rel:{}});o.n++;if(a.relief)o.rel[a.relief]=(o.rel[a.relief]||0)+1}
-  const good=r=>r==='A lot'||r==='Pain gone';const rows2=Object.entries(mc).map(([id,o])=>{const rated=Object.values(o.rel).reduce((a,b)=>a+b,0);const g2=(o.rel['A lot']||0)+(o.rel['Pain gone']||0);return{n:medLbl(id),sub:`${o.n} doses · ${rated?g2+' of '+rated+' rated attacks helped a lot':'no rating yet'}`,r:rated?g2/rated:0}}).sort((a,b)=>b.r-a.r);
+  const mc={};for(const a of c.atts)for(const x of a.doses||[]){const o=(mc[x.m]??={n:0,rel:{},fb:[],fa:[]});o.n++;if(a.relief)o.rel[a.relief]=(o.rel[a.relief]||0)+1;if(x.after&&!x.after.skip){o.fb.push(x.after.before);o.fa.push(x.after.pain)}}
+  const good=r=>r==='A lot'||r==='Pain gone';const rows2=Object.entries(mc).map(([id,o])=>{const rated=Object.values(o.rel).reduce((a,b)=>a+b,0);const g2=(o.rel['A lot']||0)+(o.rel['Pain gone']||0);const fv=o.fb.length?` · 2 h later: pain ${(o.fb.reduce((a,b)=>a+b,0)/o.fb.length).toFixed(1)} → ${(o.fa.reduce((a,b)=>a+b,0)/o.fa.length).toFixed(1)}`:'';return{n:medLbl(id),sub:`${o.n} doses · ${rated?g2+' of '+rated+' rated attacks helped a lot':'no rating yet'}${fv}`,r:rated?g2/rated:0}}).sort((a,b)=>b.r-a.r);
   const hc={};c.atts.forEach(a=>(a.help||[]).forEach(x=>{(hc[x]??={n:0,g:0}).n++;if(good(a.relief))hc[x].g++}));
   $('#iMeds').innerHTML=(rows2.length?rows2.map(r=>`<div style="margin:10px 0"><div class="top"><strong>${esc(r.n)}</strong><span class="mute">${esc(r.sub)}</span></div><div class="bar"><span style="width:${(r.r*100).toFixed(0)}%;background:var(--acc)"></span></div></div>`).join(''):'<p class="mute" style="margin:0">Log your doses and tap “Did it help?” and your medicines will be ranked here.</p>')+
     (Object.keys(hc).length?`<p style="margin:12px 0 0"><strong>Other things you used:</strong> ${esc(Object.entries(hc).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>k+' ('+v.n+'×)').join(', '))}</p>`:'');
   REP={fk:c.fk,tk:c.tk,range,migDays:c.migDays,perM:per(c.migDays).toFixed(1),atts:c.atts.length,avgPain:c.avgPain,avgDur:c.avgDur,start:topN(startZ.map(z=>ZL[z]||z)),acute:c.acuteDays,
-    meds:Object.entries(mc).map(([id,o])=>({name:medLbl(id),n:o.n,rel:o.rel})),sym:topN(c.atts.flatMap(a=>a.sym||[])),
+    meds:Object.entries(mc).map(([id,o])=>({name:medLbl(id),n:o.n,rel:o.rel,fb:o.fb.length?(o.fb.reduce((a,b)=>a+b,0)/o.fb.length).toFixed(1):null,fa:o.fa.length?(o.fa.reduce((a,b)=>a+b,0)/o.fa.length).toFixed(1):null})),sym:topN(c.atts.flatMap(a=>a.sym||[])),
     mood:mv.length?{avg:fm(mAvg).replace('−','-'),n:mv.length,low:mv.filter(v=>v<=-2).length,high:mv.filter(v=>v>=2).length,onMig:fm(av(onMig))}:null,bp:topN(bpAll),fx:topN(c.atts.flatMap(a=>a.fx||[])),
     sleep:[avg(sm),avg(so)],cycle:cy.starts.length?[inWin,c.atts.length]:null,ov:ovDays.length?[inOv,c.atts.length]:null,pro:topN(proA),midas:S.midas.at(-1)||null,
     adh:prevM.map(m=>{const sl=slots(m);return{name:m.name,x:sl.length,tk:lg.reduce((n,k)=>n+sl.filter(x=>hasSlot(S.days[k],x.key)).length,0),tot:lg.length*sl.length}}),
@@ -673,18 +691,20 @@ function renderMM(){if($('#mm').hidden)return;const a=ongoing();let h='';
   else if(mmStep==='warn'){const di=doseInfo(mmFrom);h=`<p class="mmq">Before you log it</p><div class="warnbox">${esc(di?.why||'')}<br><br>If you are not sure whether to take more, call your doctor or pharmacist.</div><button class="mmb" data-medok="${esc(mmFrom)}">I already took it: log it</button><button class="mmb small" data-mm="home">Back</button>`}
   else if(mmStep==='relief')h=`<p class="mmq">Did the medicine help?</p>${REL.map(r=>`<button class="mmb" data-rel="${esc(r)}">${esc(r)}</button>`).join('')}<button class="mmb small" data-rel="">Skip</button>`;
   else if(mmStep==='done')h=`<p class="mmq">Saved. Rest well.</p><p style="font-size:18px;margin:0">You can add details later in the Diary.</p><button class="mmb small" data-mm="close">Close</button>`;
+  else if(mmStep==='home'&&followCard(true))h=followCard(true)+'<button class="mmb small" data-fu="'+esc(pendingFollow()[0].a.id)+'|'+pendingFollow()[0].i+'|skip">Skip</button>';
   else if(!a)h=`<p class="mmq">Rest your eyes.<br>One tap to start logging.</p><button class="mmb main" data-mm="start">It hurts now</button><button class="mmb" data-mm="pre">I feel one coming</button>`;
   else{const s=stagesOf(a).at(-1);h=`<p class="mmq">Since ${esc(a.start.slice(11,16))} · pain ${esc(s.pain)}/10${a.doses?.length?`<br><span style="font-size:18px;color:#bfaeb0">Last medicine: ${esc(medLbl(a.doses.at(-1).m))} at ${esc(a.doses.at(-1).t)}${(()=>{const di=a.doses.at(-1).m&&doseInfo(a.doses.at(-1).m);const m=di&&di.txt.match(/next allowed from \d\d:\d\d/);return m?' · '+m[0]:''})()}</span>`:''}</p>
     <button class="mmb main" data-mm="med">I took medicine</button><button class="mmb" data-mm="pain">The pain changed</button><button class="mmb" data-mm="over">It's over</button><button class="mmb small" data-mm="detail">Mark where it hurts</button>`}
   $('#mmBody').innerHTML=h}
 function finish(rel){const a=ongoing();if(!a)return;a.dur=sinceH(a);if(rel)a.relief=rel;finalize(a);mmStep='done';save('Migraine saved')}
 $('#mm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;const a=ongoing();
+  if(d.fu){answerFollow(d.fu);return}
   if(d.mm==='close')return closeMM();
   if(d.mm==='pre'){closeMM();openPre();return}
   if(d.mm==='home'||d.mm==='start'||d.mm==='pain'||d.mm==='med'){mmStep=d.mm==='start'?'pain':d.mm;return renderMM()}
   if(d.mm==='over'){if(a&&a.doses?.length){mmStep='relief';return renderMM()}return finish('')}
   if(d.mm==='detail'){$('#mm').hidden=true;document.body.style.overflow='';loadAttack(a||null);show('attack');return}
-  if(d.p){const p=+d.p;if(!a){S.attacks.push(finalize({id:uid(),start:nowDT(),dur:'',stages:[{t:nowT(),pain:p,z:[]}],sym:[],doses:[],relief:'',fx:[],imp:'',note:''}))}
+  if(d.p){const p=+d.p;if(!a){const na=finalize({id:uid(),start:nowDT(),dur:'',stages:[{t:nowT(),pain:p,z:[]}],sym:[],doses:[],relief:'',fx:[],imp:'',note:''});S.attacks.push(na);setTimeout(()=>wxForAttack(na),50)}
     else{const st=stagesOf(a);st.push({t:nowT(),pain:p,z:[...st.at(-1).z]});a.stages=st;finalize(a)}mmStep='home';return save('Pain saved')}
   if(d.med!==undefined&&d.med&&doseInfo(d.med)?.over){mmFrom=d.med;mmStep='warn';return renderMM()}
   if(d.medok!==undefined){if(a)(a.doses??=[]).push({m:d.medok,t:nowT()});mmStep='home';return save('Medicine saved')}
@@ -720,6 +740,10 @@ document.addEventListener('click',e=>{
   if(ds.qdaily){const k=dk(new Date());const d=S.days[k]=S.days[k]||{};const key=ds.qdaily,on=hasSlot(d,key);const base=key.endsWith('@1')?key.slice(0,-2):null;
     d.daily=(d.daily||[]).filter(x=>x!==key&&x!==base);if(!on)d.daily.push(key);loadDay(k);save(on?'Unticked':'Ticked')}
   if(ds.mmstart){openMM('pain');return}
+  if(ds.fu){answerFollow(ds.fu);return}
+  if(ds.drink){const k=dk(new Date());const d=S.days[k]=S.days[k]||{};const w=wl(d)??0,c=+d.caf||0;
+    if(ds.drink==='w+')d.waterL=String(Math.round((w+0.25)*100)/100);if(ds.drink==='w-')d.waterL=String(Math.max(0,Math.round((w-0.25)*100)/100));
+    if(ds.drink==='c+')d.caf=String(c+1);if(ds.drink==='c-')d.caf=String(Math.max(0,c-1));delete d.water;loadDay(k);save(ds.drink[0]==='w'?'Water: '+d.waterL+' L':'Coffee: '+d.caf);return}
   if(ds.editpre){openPre(ds.editpre);return}
   if(ds.qm!==undefined){const k=dk(new Date());const d=S.days[k]=S.days[k]||{};d.m7=(d.m7!==''&&d.m7!=null&&+d.m7===+ds.qm)?'':+ds.qm;loadDay(k);save(d.m7===''?'Mood cleared':'Mood saved: '+m7l(d.m7).toLowerCase())}
   if(ds.m7!==undefined){const on=t.getAttribute('aria-pressed')==='true';$$('#dM7 button').forEach(b=>b.setAttribute('aria-pressed','false'));if(!on)t.setAttribute('aria-pressed','true');$('#dCare').innerHTML=careNote(on?'':ds.m7,vals('#dBp'))}
@@ -740,12 +764,12 @@ document.addEventListener('click',e=>{
 });
 $('#dayForm').addEventListener('submit',e=>{e.preventDefault();const k=$('#dDate').value||dk(new Date());
   S.days[k]={...(S.days[k]||{}),sleep:$('#dSleep').value,wake:$('#dWake').value,sq:one('#dSq'),stress:one('#dStress'),waterL:$('#dWater').value,water:undefined,caf:$('#dCaf').value,
-    wx:vals('#dWx'),fx:vals('#dFx'),mood:vals('#dMood'),daily:vals('#dDaily'),per:one('#dPer'),ov:vals('#dOv').length>0,m7:($('#dM7 [aria-pressed=true]')?.dataset.m7)??'',en:one('#dEn'),anx:one('#dAnx'),irr:one('#dIrr'),bp:vals('#dBp'),pro:vals('#dPro'),side:vals('#dSide'),scr:$('#dScr').value,note:$('#dNote').value.trim()};hearts();save('Check-in saved')});
+    wx:vals('#dWx'),fx:vals('#dFx'),mood:vals('#dMood'),daily:vals('#dDaily'),per:one('#dPer'),ov:vals('#dOv').length>0,m7:($('#dM7 [aria-pressed=true]')?.dataset.m7)??'',en:one('#dEn'),anx:one('#dAnx'),irr:one('#dIrr'),bp:vals('#dBp'),pro:vals('#dPro'),side:vals('#dSide'),scr:$('#dScr').value,note:$('#dNote').value.trim()};hearts();save('Check-in saved');if(k===dk(new Date()))wxToday()});
 $('#aForm').addEventListener('submit',e=>{e.preventDefault();if(!$('#aStart').value){$('#aStartErr').hidden=false;$('#aStart').focus();return}
-  const a=finalize({id:editId||uid(),start:$('#aStart').value,dur:$('#aDur').value,stages:stages.map(s=>({...s})),sym:vals('#aSym'),pro:vals('#aPro'),
+  const prevW=editId?S.attacks.find(x=>x.id===editId)?.weather:null;const a=finalize({id:editId||uid(),weather:prevW||undefined,start:$('#aStart').value,dur:$('#aDur').value,stages:stages.map(s=>({...s})),sym:vals('#aSym'),pro:vals('#aPro'),
     doses,relief:one('#aRel'),help:vals('#aHelp'),fx:vals('#aFx'),imp:one('#aImp'),note:$('#aNote').value.trim()});
   const i=S.attacks.findIndex(x=>x.id===a.id);if(i>=0)S.attacks[i]=a;else S.attacks.push(a);
-  S.attacks.sort((x,y)=>x.start<y.start?-1:1);loadAttack(null);save('Migraine saved');show('diary')});
+  S.attacks.sort((x,y)=>x.start<y.start?-1:1);loadAttack(null);save('Migraine saved');show('diary');wxForAttack(S.attacks.find(x=>x.id===a.id))});
 let editMed=null;
 function editMedLimits(id){const m=medById(id);if(!m)return;editMed=id;$('#mName').value=m.name;$('#mDose').value=m.dose||'';$('#mKind').value=m.kind;$('#mMax').value=m.max||'';$('#mGap').value=m.gap||'';$('#mTimes').value=m.times||'1';const pl=pillsLeft(m);$('#mStock').value=pl??'';$('#mPer').value=m.per||'';$('#mForm .btn').textContent='Save changes';$('#mForm').scrollIntoView();$('#mMax').focus()}
 $('#mForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#mName').value.trim();if(!n){$('#mErr').hidden=false;$('#mName').focus();return}$('#mErr').hidden=true;
@@ -797,7 +821,7 @@ $('#iPdf').addEventListener('click',async()=>{const n=$('#pdfNote');n.className=
     line(T('Where: ','Dove: ')+st.map((s,i)=>(i?T('then ','poi alle ')+s.t+' ':T('started ','inizio '))+s.pain+'/10 '+((s.z||[]).map(z=>tr(ZL[z]||z,L)).join(', ')||T('area not marked','zona non indicata'))).join('; '));
     if(a.sym?.length)line(T('Symptoms: ','Sintomi: ')+tl(a.sym));if(signsOf(a).length)line(T('Warning signs: ','Segnali premonitori: ')+tl(signsOf(a)));
     if(a.doses?.length)line(T('Medicine: ','Farmaci: ')+a.doses.map(x=>tr(medLbl(x.m),L)+T(' at ',' alle ')+(x.t||'?')).join(', ')+(a.relief?T(' · helped: ',' · efficacia: ')+tr(a.relief,L):''));
-    if(a.help?.length)line(T('Also helped: ','Ha aiutato anche: ')+tl(a.help));if(a.fx?.length)line(T('Possible triggers: ','Possibili fattori: ')+tl(a.fx));if(a.imp)line(T('Impact: ','Impatto: ')+tr(a.imp,L));if(a.note)line(T('Notes: ','Note: ')+a.note);gap(2.5)}
+    if(a.weather)line(T('Weather: ','Meteo: ')+`${a.weather.temp}°C · ${a.weather.hum}% · ${Math.round(a.weather.p)} hPa`+(a.weather.dp!=null?` (${a.weather.dp>0?'+':''}${a.weather.dp} ${T('in 24 h','in 24 ore')})`:''));if(a.help?.length)line(T('Also helped: ','Ha aiutato anche: ')+tl(a.help));if(a.fx?.length)line(T('Possible triggers: ','Possibili fattori: ')+tl(a.fx));if(a.imp)line(T('Impact: ','Impatto: ')+tr(a.imp,L));if(a.note)line(T('Notes: ','Note: ')+a.note);gap(2.5)}
   if(S.midas.length){gap(2);const r=S.midas.at(-1),g=midasGrade(r.score);line('MIDAS',13,true);gap(1);line(T(`Score ${r.score}, grade ${g[0]} (${g[1]}), ${fD(r.date,L)}`,`Punteggio ${r.score}, grado ${g[0]} (${GRADE_IT[['I','II','III','IV'].indexOf(g[0])]}), ${fD(r.date,L)}`));(it?MIDAS_IT:MIDAS_Q).forEach((q,i)=>line(`${i+1}. ${q}: ${r.a[i]}`,9.5))}
   if((S.labs||[]).length){gap(2);line(T('Blood test results','Esami del sangue'),13,true);gap(1);S.labs.slice().sort((a,b)=>a.date<b.date?1:-1).forEach(x=>line(`${fD(x.date,L)}: ${x.val} mmol/L${x.note?' · '+x.note:''}`))}
   gap(2);line(T('Medicines','Farmaci'),13,true);gap(1);S.meds.forEach(m=>line(`${m.name} ${m.dose||''} · ${tr(m.kind,L)}${+m.times>1?' · '+m.times+T('× a day','× al giorno'):''}${m.max?' · max '+m.max+T('/day',' al giorno'):''}${m.gap?' · '+m.gap+T(' h apart',' ore di distanza'):''}`));
@@ -805,14 +829,14 @@ $('#iPdf').addEventListener('click',async()=>{const n=$('#pdfNote');n.className=
   catch(e){n.textContent=e?.code==='declined'?'Download cancelled.':e?.code==='host_unavailable'?'The Claude app can’t save files from here. Open this diary in Chrome to download it, or ask Claude in the chat to send you the report.':'Could not save the report. Try again, or use Copy summary.'}});
 let pendingRestore=null;
 $('#bDl').addEventListener('click',async()=>{const n=$('#bNote');if(!dl){n.textContent='The Claude app can’t save files from here. Open this diary in Chrome to download the backup, or use Copy all data.';return}
-  try{await dl.save({filename:'Migraine diary backup '+dk(new Date())+'.json',data:JSON.stringify(S,null,1)});n.textContent='Backup saved. Keep it somewhere safe, like Google Drive.'}
+  try{await dl.save({filename:'Migraine diary backup '+dk(new Date())+'.json',data:JSON.stringify(S,null,1)});S.lastBackup=dk(new Date());persist();renderToday();n.textContent='Backup saved. Keep it somewhere safe, like Google Drive.'}
   catch(e){n.textContent=e?.code==='declined'?'Download cancelled.':e?.code==='host_unavailable'?'The Claude app can’t save files from here. Open this diary in Chrome to download the backup.':'Could not save the backup. Try again.'}});
 $('#bFile').addEventListener('change',async e=>{const f=e.target.files[0];const n=$('#bNote');pendingRestore=null;$('#bRestore').hidden=true;if(!f)return;
   try{const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.meds)||!Array.isArray(d.attacks)||typeof d.days!=='object')throw 0;
     pendingRestore=d;n.textContent=`This backup has ${d.attacks.length} migraines, ${Object.keys(d.days).length} check-ins and ${d.meds.length} medicines. Restoring replaces everything in the diary now.`;$('#bRestore').hidden=false}
   catch(err){n.textContent='That file doesn’t look like a diary backup.'}});
 $('#bRestore').addEventListener('click',e=>{const t=e.currentTarget;if(!pendingRestore)return;if(!t.dataset.armed){t.dataset.armed=1;t.textContent='Tap again to replace my diary';setTimeout(()=>{delete t.dataset.armed;t.textContent='Replace my diary with this backup'},4000);return}
-  S=Object.assign({meds:[],days:{},attacks:[],midas:[],labs:[],qs:[],appt:{},pre:[]},pendingRestore);pendingRestore=null;t.hidden=true;delete t.dataset.armed;$('#bNote').textContent='Diary restored.';loadDay(dk(new Date()));save('Diary restored')});
+  S=Object.assign({meds:[],days:{},attacks:[],midas:[],labs:[],qs:[],appt:{},pre:[],wx:{}},pendingRestore);pendingRestore=null;t.hidden=true;delete t.dataset.armed;$('#bNote').textContent='Diary restored.';loadDay(dk(new Date()));save('Diary restored')});
 $('#bCopy').addEventListener('click',()=>copy(JSON.stringify(S,null,1)));
 
 /* cute icons on card headings and check-in parts */
@@ -828,6 +852,29 @@ const TINT=[['Today','t1'],['Your week','t5'],['Last 5 weeks','t3'],['Daily chec
 function decorate(){$$('.card>h2').forEach(h=>{const t=h.textContent;const m=TINT.find(([k])=>t.includes(k));if(m)h.parentElement.classList.add(m[1])});$$('.card>h2,.acc>summary').forEach(h=>{if(h.querySelector('.ic'))return;const t=h.textContent;const m=ICMAP.find(([k])=>t.includes(k));if(m)h.insertAdjacentHTML('afterbegin',`<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[m[1]]}</svg></span>`)})}
 function hearts(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<10;i++){const h=document.createElement('div');h.className='heart';h.style.left=(35+Math.random()*30)+'%';h.style.setProperty('--dx',(Math.random()*160-80)+'px');h.style.setProperty('--r',(Math.random()*60-30)+'deg');h.style.animationDelay=(i*0.05)+'s';
   h.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" fill="'+['#e8899a','#f2b5bf','#d9b77a','#a4545c'][i%4]+'"/></svg>';document.body.appendChild(h);setTimeout(()=>h.remove(),1600)}}
+/* automatic weather (Open-Meteo, free, no sign-up). Location stays on this phone and is only sent to ask for the weather. */
+function getPos(){return new Promise(res=>{if(!navigator.geolocation)return res(S.loc||null);navigator.geolocation.getCurrentPosition(p=>{S.loc={lat:+p.coords.latitude.toFixed(2),lon:+p.coords.longitude.toFixed(2)};res(S.loc)},()=>res(S.loc||null),{timeout:12000,maximumAge:6*3600e3})})}
+async function fetchWx(){const pos=await getPos();if(!pos)return null;
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lon}&current=temperature_2m,relative_humidity_2m,pressure_msl,weather_code&hourly=pressure_msl&past_days=1&forecast_days=1&timezone=auto`;
+  const r=await fetch(u);if(!r.ok)throw new Error('weather '+r.status);const j=await r.json();const now=j.current.time;const hs=j.hourly.time,hp=j.hourly.pressure_msl;
+  const ih=hs.findIndex(t=>t>=now.slice(0,13)+':00');const i0=ih<0?hp.length-1:ih;const p24=i0>=24?hp[i0-24]:null;
+  return{at:nowDT(),temp:Math.round(j.current.temperature_2m*10)/10,hum:Math.round(j.current.relative_humidity_2m),p:Math.round(j.current.pressure_msl*10)/10,dp:p24!=null?Math.round((j.current.pressure_msl-p24)*10)/10:null,code:j.current.weather_code}}
+const WXC=c=>c==null?'':c===0?'Clear':c<=3?'Cloudy':c<=48?'Fog':c<=67?'Rain':c<=77?'Snow':c<=82?'Showers':'Storm';
+const wxTxt=w=>w?`${w.temp}°C · ${w.hum}% humidity · ${Math.round(w.p)} hPa${w.dp!=null?` (${w.dp>0?'+':''}${w.dp} in 24 h)`:''}${w.code!=null?' · '+WXC(w.code).toLowerCase():''}`:'';
+let wxBusy=false;
+async function wxToday(force){const k=dk(new Date());S.wx=S.wx||{};if(wxBusy||(!force&&S.wx[k]&&Date.now()-new Date(S.wx[k].at)<3*3600e3))return S.wx[k];wxBusy=true;
+  try{const w=await fetchWx();if(w){S.wx[k]=w;persist();renderToday();renderInsights()}return w}catch(e){return S.wx[k]||null}finally{wxBusy=false}}
+async function wxForAttack(a){if(!a||a.weather||Math.abs(Date.now()-new Date(a.start))>6*3600e3)return;const w=await wxToday(true);if(w){a.weather=w;persist();renderDiary()}}
+/* how fast did it work: ask about 2 hours after each dose */
+function doseAt(a,x){let d=new Date(a.start.slice(0,10)+'T'+x.t);if(d<new Date(a.start)-36e5)d=addD(d,1);return d}
+function stageAt(a,t){const st=stagesOf(a);let best=st[0];for(const s of st){let d=new Date(a.start.slice(0,10)+'T'+s.t);if(d<new Date(a.start)-36e5)d=addD(d,1);if(d<=t)best=s}return best}
+function pendingFollow(){const out=[];const now=Date.now();for(const a of S.attacks)(a.doses||[]).forEach((x,i)=>{if(!x.t||x.after)return;const t=doseAt(a,x).getTime();if(now-t>=2*3600e3&&now-t<=24*3600e3)out.push({a,i,x})});return out}
+function followCard(dark){const f=pendingFollow()[0];if(!f)return '';const nm=esc(medLbl(f.x.m));
+  return dark?`<p class="mmq" style="font-size:21px">2 hours after ${nm}: how bad is the pain now?</p><div class="pgrid">${[0,1,2,3,4,5,6,7,8,9].map(n=>`<button data-fu="${esc(f.a.id)}|${f.i}|${n}" aria-label="Pain ${n} of 10">${n}</button>`).join('')}</div>`
+  :`<div class="card t4" style="margin-top:12px"><h2>How did ${nm} work?</h2><p class="mute" style="margin:0">You took it at ${esc(f.x.t)}. How bad is the pain now? (0 = gone)</p><div class="pgrid light" style="margin-top:10px">${[0,1,2,3,4,5,6,7,8,9].map(n=>`<button data-fu="${esc(f.a.id)}|${f.i}|${n}" aria-label="Pain ${n} of 10">${n}</button>`).join('')}</div><button class="ghost" data-fu="${esc(f.a.id)}|${f.i}|skip" style="width:100%;margin-top:8px">Skip this one</button></div>`}
+function answerFollow(v){const[aid,i,n]=v.split('|');const a=S.attacks.find(x=>x.id===aid);if(!a)return;const x=a.doses[+i];if(!x)return;
+  if(n==='skip'){x.after={skip:true};return save('Skipped')}const before=+stageAt(a,doseAt(a,x)).pain;x.after={pain:+n,before,at:nowDT()};
+  if(+n<before){const st=stagesOf(a);st.push({t:nowT(),pain:Math.max(1,+n)||1,z:[...st.at(-1).z]});if(+n===0)st.pop();a.stages=st;finalize(a)}save('Thanks, saved')}
 /* warning signs logged as they happen */
 let preEdit=null;
 function openPre(id){const e=id?(S.pre||[]).find(x=>x.id===id):null;preEdit=e?e.id:null;$('#preAt').value=e?e.at:nowDT();chips('#preS',PRO,e?.signs);chips('#preA',AURA,e?.signs);$('#preN').value=e?.note||'';$('#preErr').hidden=true;$('#preDel').hidden=!e;$('#pre').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('#preClose').focus(),0)}
@@ -841,6 +888,9 @@ $('#preDel').addEventListener('click',e=>{const t=e.currentTarget;if(!t.dataset.
   S.pre=(S.pre||[]).filter(x=>x.id!==preEdit);closePre();save('Deleted')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#pre').hidden)closePre()});
 /* start */
+if(!S.firstUse){S.firstUse=dk(new Date());try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+setTimeout(()=>wxToday(),1500);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){wxToday();renderToday();renderMM()}});
 if(!S.meds.length&&!S.attacks.length&&!Object.keys(S.days).length)setTimeout(()=>{show('meds');const n=$('#bNote');n.textContent='Welcome! To bring your entries over, choose your backup file under “Restore from a backup file”.';$('#bFile').scrollIntoView({block:'center'})},300);
 loadDay(dk(new Date()));loadAttack(null);render();decorate();show(location.hash.slice(1));
 const moodRO=new ResizeObserver(()=>moodDraw());moodRO.observe($('#moodFig'));
