@@ -265,6 +265,24 @@ nav .tabbar>button[aria-current=page]{color:#c4466e}nav button[aria-current=page
 .warn{background:light-dark(#fff0f4,#3a1d26);border-color:#f3a1b5}
 .card[class*=" t"]:not(#cycleCard)>h2::after{content:'♥';margin-left:auto;color:#ffb3c4;font-size:16px}
 #toast{background:#c4466e;color:#fff}
+.fcw{display:flex;gap:14px;align-items:center}.fcw svg.fcc{width:96px;height:80px;flex:none}
+.fcl{font:600 23px Fredoka,Nunito,sans-serif;margin:0;color:light-dark(#9c2f4e,#ffd0dc);line-height:1.2}
+.fcm{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px;max-width:180px}.fcm i{height:9px;border-radius:999px;background:light-dark(#ffe1ea,#4a2a33)}
+.fcm i.on1{background:#f7b6c8}.fcm i.on2{background:#f0839f}.fcm i.on3{background:#d9406c}
+.fcr{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.fcr span{background:#fff;color:#9c2f4e;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+.fcd{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:14px}
+.fcd div{background:light-dark(#fff,rgba(0,0,0,.22));border-radius:16px;padding:6px 2px;text-align:center;font-size:12px;font-weight:700;color:light-dark(#8f2848,#ffd6e0)}
+.fcd b{display:block;margin:4px auto;width:22px;height:22px;border-radius:50%}
+.fcd .l0 b{background:light-dark(#ffe9ef,#4a2a33)}.fcd .l1 b{background:#f7b6c8}.fcd .l2 b{background:#f0839f}.fcd .l3 b{background:#d9406c}
+.fcd small{display:block;font-weight:600;color:var(--mute);font-size:10px;min-height:12px}
+#alrt{position:fixed;inset:0;z-index:30;background:rgba(80,20,40,.45);display:flex;align-items:center;justify-content:center;padding:18px}#alrt[hidden]{display:none}
+.alin{background:linear-gradient(165deg,light-dark(#ffe0e9,#43222d),light-dark(#fff5f8,#2e1b22));border:2px solid #ffc2d2;border-radius:30px;padding:22px 20px;max-width:420px;width:100%;text-align:center;animation:pop .35s cubic-bezier(.2,1.4,.5,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+#alrtCloud svg{width:140px;height:auto;margin:-6px auto 0;display:block}#alrtCloud .all{animation:hop .9s ease-out 2}
+#alrtT{font:600 30px Fredoka,Nunito,sans-serif;color:#c4466e;margin:4px 0 6px;justify-content:center}
+.altips{text-align:left;margin:14px 0 4px;padding-left:22px;color:light-dark(#8f2848,#ffd6e0)}.altips li{margin:4px 0}.altips li::marker{content:'♥  ';color:#f08ea0}
+.fcbanner{display:flex;align-items:center;gap:10px;margin-top:12px;background:#fff;border-radius:18px;padding:10px 14px;color:#c4466e;font-weight:800;border:2px solid #ffc2d2}
+.fcbanner .bell{font-size:20px;animation:ring 1.6s ease-in-out infinite;transform-origin:50% 10%}@keyframes ring{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-14deg)}}
 #toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 #toast.on{opacity:1}
 /* migraine mode: near-black, dim, huge targets */
@@ -283,6 +301,7 @@ nav .tabbar>button[aria-current=page]{color:#c4466e}nav button[aria-current=page
 <section data-v="today">
   <div class="hero"><div style="min-width:0"><p class="mute" id="todayLbl" style="margin:0"></p><h1 id="hi">Migraine diary</h1><p class="bubble" id="bubble"></p><p id="status">Loading…</p><button type="button" class="link" id="nameCloud" style="width:auto;min-height:36px;padding:0;margin-top:4px;text-align:left">Give your cloud a name</button><form id="nameForm" hidden style="margin-top:8px;gap:6px"><label class="mute" for="cloudIn" style="position:absolute;left:-9999px">Cloud name</label><input id="cloudIn" maxlength="16" placeholder="e.g. Nuvola" style="min-height:44px"><button class="btn" type="submit" style="margin:0;width:auto;padding:0 16px;min-height:44px">Save</button></form><button type="button" class="btn" id="instBtn" hidden style="width:auto;padding:0 20px;margin-top:10px;min-height:44px">Install app</button></div><button type="button" id="mascot" aria-label="Your cloud. Tap to rename" style="background:none;padding:0;min-height:0;border-radius:30px"></button></div>
   <div id="liveBanner"></div><div id="missNow"></div>
+  <div class="card t1" id="fcCard" style="margin-top:22px"><h2>Migraine forecast</h2><div id="fc"></div></div>
   <div class="card t1" id="cycleCard" style="margin-top:22px"><h2>My cycle</h2><div id="cyc"></div></div>
   <div class="card" id="quick" style="margin-top:22px;position:relative"><span class="peek" aria-hidden="true"></span><h2>Today</h2><p class="mute" style="margin:0">Tap each medicine once you've taken it.</p><div id="sleepBtn" style="margin:6px 0 10px"></div>
     <p class="f" id="l-qMood" style="margin-top:4px">Your mood today</p><div class="moodrow" id="qMood" role="group" aria-labelledby="l-qMood"></div><div class="moodkey" aria-hidden="true"><span>very low</span><span>steady</span><span>very high</span></div>
@@ -485,6 +504,11 @@ nav .tabbar>button[aria-current=page]{color:#c4466e}nav button[aria-current=page
   <div class="top"><h2 id="hcT">Health card</h2><button type="button" class="ghost" id="hcX">Close</button></div>
   <div class="seg" role="group" aria-label="Language"><button type="button" data-hcl="en">English</button><button type="button" data-hcl="it">Italiano</button><button type="button" data-hcl="es">Español</button></div>
   <div id="hcBody"></div></div></div>
+<div id="alrt" hidden role="alertdialog" aria-modal="true" aria-labelledby="alrtT"><div class="alin">
+  <div id="alrtCloud"></div><h2 id="alrtT">Be careful today!</h2><p id="alrtLvl" class="mute" style="margin:0"></p>
+  <div class="fcr" id="alrtWhy" style="justify-content:center"></div>
+  <ul class="altips"><li>Drink water through the day</li><li>Eat regular meals</li><li>Take short breaks from screens and bright light</li><li>Keep your migraine medicine with you</li><li>Go to bed a little earlier tonight</li></ul>
+  <button class="btn" type="button" id="alrtOk">Thanks, I’ll be careful ♥</button></div></div>
 <div id="toast" role="status"></div>
 
 <script type="application/json" id="state">{"meds":[],"days":{},"attacks":[],"name":""}</script>
@@ -675,7 +699,8 @@ function renderToday(){const t=new Date();$('#todayLbl').textContent=t.toLocaleD
   const acc=[];if(w){if(w.code!=null&&w.code>=51)acc.push('rain');else if(w.code===0||w.code===1)acc.push('sun');if(w.dp!=null&&w.dp<=-3)acc.push('wind')}if(migFreeWeek())acc.push('rainbow');if(checked)acc.push('spark');
   const face=ongoing()?'pain':mv==null?'smile':mv>=2?'happy':mv>=0?'smile':mv===-1?'calm':'sad';const ms=face;
   $('#mascot').innerHTML=mascot({face,acc});if(bounceNext){bounceNext=false;$('#mascot svg').classList.add('bounce')}
-  $('#bubble').textContent=cn+(face==='pain'?'Rest. I’ll keep the notes: tap migraine mode when you need it.':face==='sad'?'Sending you a big cloud hug. Be gentle with yourself today.':acc.includes('wind')?'The pressure is dropping today. Drink water and go easy.':acc.includes('rainbow')?'A whole week without a migraine! Rainbow for you.':allMedsDone()?'All your medicine is done today. Proud of you!':checked?'Check-in done today. Lovely!':face==='happy'?'You seem bright today, lovely!':'How are you today? 30 seconds is all I need.');
+  const fr=(()=>{try{return riskFor(tk,true).lvl}catch(e){return 0}})();
+  $('#bubble').textContent=cn+(face==='pain'?'Rest. I’ll keep the notes: tap migraine mode when you need it.':fr>=3?'Be careful today! Your migraine chance is high, so go gently.':fr===2?'Take it easy today: water, meals and breaks.':face==='pain'?'Rest. I’ll keep the notes: tap migraine mode when you need it.':face==='sad'?'Sending you a big cloud hug. Be gentle with yourself today.':acc.includes('wind')?'The pressure is dropping today. Drink water and go easy.':acc.includes('rainbow')?'A whole week without a migraine! Rainbow for you.':allMedsDone()?'All your medicine is done today. Proud of you!':checked?'Check-in done today. Lovely!':face==='happy'?'You seem bright today, lovely!':'How are you today? 30 seconds is all I need.');
   $('#nameCloud').hidden=!!S.cloudName;
   {const recent=(S.pre||[]).filter(p=>Date.now()-new Date(p.at)<24*3600e3&&new Date(p.at)<=new Date()).at(-1);
    $('#preNow').innerHTML=recent&&!ongoing()?`<div class="card t3" style="margin-top:12px"><h2>Warning signs today</h2><p style="margin:0">At ${esc(recent.at.slice(11,16))}: ${esc([...recent.signs,...(recent.z||[]).map(z=>ZL[z])].join(', ').toLowerCase())}.</p><p class="mute" style="margin:6px 0 0">Be gentle with yourself: water, rest, a calm dark room. If your doctor gave you a plan for early treatment, now is the time to follow it.</p><div class="row" style="margin-top:10px"><button class="ghost" data-mmstart="1">It’s turning into a migraine</button></div></div>`:''}
@@ -917,7 +942,7 @@ function showErr(where,e){console.error(e);let b=$('#errBox');if(!b){b=document.
   b.textContent='Something went wrong ('+where+': '+(e&&e.message||e)+'). Please send a screenshot of this to Claude.';}
 function safe(fn,name){try{fn()}catch(e){showErr(name,e)}}
 window.addEventListener('error',e=>showErr('page',e.error||e.message));
-function render(){safe(renderToday,'today');safe(renderCycle,'cycle');safe(renderRecap,'recap');safe(renderRecapTeaser,'recap');safe(renderCI,'checkins');safe(renderGarden,'garden');safe(renderGood,'good');safe(renderMC,'calendar');safe(renderDiary,'diary');safe(renderInsights,'insights');safe(renderMidas,'midas');safe(renderMeds,'meds');safe(renderLabs,'labs');safe(renderAppt,'appt');fillMedSelect();renderMM()}
+function render(){safe(renderToday,'today');safe(renderForecast,'forecast');safe(renderCycle,'cycle');safe(renderRecap,'recap');safe(renderRecapTeaser,'recap');safe(renderCI,'checkins');safe(renderGarden,'garden');safe(renderGood,'good');safe(renderMC,'calendar');safe(renderDiary,'diary');safe(renderInsights,'insights');safe(renderMidas,'midas');safe(renderMeds,'meds');safe(renderLabs,'labs');safe(renderAppt,'appt');fillMedSelect();renderMM()}
 
 /* events */
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='attack'&&!editId)loadAttack(null);show(b.dataset.go)});
@@ -1100,7 +1125,7 @@ const ICONS={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.
  note:'<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>',spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',chart:'<path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/>',
  head:'<path d="M12 3a7 7 0 0 0-7 7c0 2.5 1 4 2 5v5h7v-3h2a2 2 0 0 0 2-2v-2l2-1-2-3a7 7 0 0 0-6-6z"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
  flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1A3.5 3.5 0 0 0 7 18z"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',clip:'<rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/>'};
-const ICMAP=[['My cycle','drop'],['Monthly recap','spark'],['recap is ready','spark'],['health card','heart'],['movement and sleep','sun'],['Check-ins','sun'],['Your garden','heart'],['Mood calendar','cal'],['nice moment','spark'],['Ask Claude','spark'],['Your week','spark'],['Today','sun'],['Last 5 weeks','cal'],['Daily check-in','heart'],['Morning check-in','sun'],['Evening check-in','moon'],['One nice thing','spark'],['Mood','smile'],['Sleep','moon'],['Your day','sun'],['Cycle','drop'],['Period','drop'],['Notes','note'],['Overview','chart'],['Where it hurts','head'],['Possible triggers','bolt'],['What helps','heart'],['Warning signs','bell'],['Daily medicine','pill'],['Medicine','pill'],['Saved','pill'],['MIDAS','clip'],['Blood tests','flask'],['appointment','cal'],['Summary','note'],['Backup','cloud']];
+const ICMAP=[['Migraine forecast','cloud'],['My cycle','drop'],['Monthly recap','spark'],['recap is ready','spark'],['health card','heart'],['movement and sleep','sun'],['Check-ins','sun'],['Your garden','heart'],['Mood calendar','cal'],['nice moment','spark'],['Ask Claude','spark'],['Your week','spark'],['Today','sun'],['Last 5 weeks','cal'],['Daily check-in','heart'],['Morning check-in','sun'],['Evening check-in','moon'],['One nice thing','spark'],['Mood','smile'],['Sleep','moon'],['Your day','sun'],['Cycle','drop'],['Period','drop'],['Notes','note'],['Overview','chart'],['Where it hurts','head'],['Possible triggers','bolt'],['What helps','heart'],['Warning signs','bell'],['Daily medicine','pill'],['Medicine','pill'],['Saved','pill'],['MIDAS','clip'],['Blood tests','flask'],['appointment','cal'],['Summary','note'],['Backup','cloud']];
 const TINT=[['My health card','t1'],['movement and sleep','t4'],['Today','t1'],['Your week','t5'],['Last 5 weeks','t3'],['Daily check-in','t2'],['Ask Claude','t3'],['Overview','t1'],['Where it hurts','t2'],['Mood','t3'],['Period and migraine','t1'],['Daily medicine','t4'],['Warning signs','t5'],['Sleep and screens','t3'],['Possible triggers','t2'],['What helps','t4'],['MIDAS','t5'],['For my next appointment','t3'],['Summary for your doctor','t1'],['Blood tests','t4'],['Backup','t3'],['Saved','t1']];
 function decorate(){$$('.peek').forEach((p,i)=>p.innerHTML=miniCloud(i?'sleep':'smile'));$('#mmCloud')&&($('#mmCloud').innerHTML=mascot({face:'pain'}));$$('.card>h2').forEach(h=>{const t=h.textContent;const m=TINT.find(([k])=>t.includes(k));if(m)h.parentElement.classList.add(m[1])});$$('.card>h2,.acc>summary').forEach(h=>{if(h.querySelector('.ic'))return;const t=h.textContent;const m=ICMAP.find(([k])=>t.includes(k));if(m)h.insertAdjacentHTML('afterbegin',`<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[m[1]]}</svg></span>`)})}
 function hearts(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<10;i++){const h=document.createElement('div');h.className='heart';h.style.left=(35+Math.random()*30)+'%';h.style.setProperty('--dx',(Math.random()*160-80)+'px');h.style.setProperty('--r',(Math.random()*60-30)+'deg');h.style.animationDelay=(i*0.05)+'s';
@@ -1108,15 +1133,16 @@ function hearts(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)retu
 /* automatic weather (Open-Meteo, free, no sign-up). Location stays on this phone and is only sent to ask for the weather. */
 function getPos(){return new Promise(res=>{if(!navigator.geolocation)return res(S.loc||null);navigator.geolocation.getCurrentPosition(p=>{S.loc={lat:+p.coords.latitude.toFixed(2),lon:+p.coords.longitude.toFixed(2)};res(S.loc)},()=>res(S.loc||null),{timeout:12000,maximumAge:6*3600e3})})}
 async function fetchWx(){const pos=await getPos();if(!pos)return null;
-  const u=`https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lon}&current=temperature_2m,relative_humidity_2m,pressure_msl,weather_code&hourly=pressure_msl&past_days=1&forecast_days=1&timezone=auto`;
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lon}&current=temperature_2m,relative_humidity_2m,pressure_msl,weather_code&hourly=pressure_msl&past_days=1&forecast_days=6&timezone=auto`;
   const r=await fetch(u);if(!r.ok)throw new Error('weather '+r.status);const j=await r.json();const now=j.current.time;const hs=j.hourly.time,hp=j.hourly.pressure_msl;
   const ih=hs.findIndex(t=>t>=now.slice(0,13)+':00');const i0=ih<0?hp.length-1:ih;const p24=i0>=24?hp[i0-24]:null;
+  const fc={};hs.forEach((t,i)=>{if(i<24)return;const d=t.slice(0,10),ch=hp[i]-hp[i-24];if(fc[d]==null||ch<fc[d])fc[d]=Math.round(ch*10)/10});S.wxFc=fc;
   return{at:nowDT(),temp:Math.round(j.current.temperature_2m*10)/10,hum:Math.round(j.current.relative_humidity_2m),p:Math.round(j.current.pressure_msl*10)/10,dp:p24!=null?Math.round((j.current.pressure_msl-p24)*10)/10:null,code:j.current.weather_code}}
 const WXC=c=>c==null?'':c===0?'Clear':c<=3?'Cloudy':c<=48?'Fog':c<=67?'Rain':c<=77?'Snow':c<=82?'Showers':'Storm';
 const wxTxt=w=>w?`${w.temp}°C · ${w.hum}% humidity · ${Math.round(w.p)} hPa${w.dp!=null?` (${w.dp>0?'+':''}${w.dp} in 24 h)`:''}${w.code!=null?' · '+WXC(w.code).toLowerCase():''}`:'';
 let wxBusy=false;
 async function wxToday(force){const k=dk(new Date());S.wx=S.wx||{};if(wxBusy||(!force&&S.wx[k]&&Date.now()-new Date(S.wx[k].at)<3*3600e3))return S.wx[k];wxBusy=true;
-  try{const w=await fetchWx();if(w){S.wx[k]=w;persist();renderToday();renderInsights()}return w}catch(e){return S.wx[k]||null}finally{wxBusy=false}}
+  try{const w=await fetchWx();if(w){S.wx[k]=w;persist();renderToday();safe(renderForecast,'forecast');renderInsights()}return w}catch(e){return S.wx[k]||null}finally{wxBusy=false}}
 async function wxForAttack(a){if(!a||a.weather||Math.abs(Date.now()-new Date(a.start))>6*3600e3)return;const w=await wxToday(true);if(w){a.weather=w;persist();renderDiary()}}
 /* how fast did it work: ask about 2 hours after each dose */
 function doseAt(a,x){let d=new Date(a.start.slice(0,10)+'T'+x.t);if(d<new Date(a.start)-36e5)d=addD(d,1);return d}
@@ -1175,6 +1201,41 @@ function renderMC(){CYC=cycleInfo();$$('.seg [data-mcv]').forEach(b=>b.setAttrib
     $('#mcal').innerHTML=`<div class="mnav"><button type="button" data-mcnav="-1" aria-label="Previous month">‹</button><strong>${esc(mcMonth.toLocaleDateString('en-GB',{month:'long',year:'numeric'}))}</strong><button type="button" data-mcnav="1" aria-label="Next month">›</button></div><div class="mc">${h}</div><div class="legend mute" style="margin-top:8px">${M7.map(x=>`<span style="display:inline-flex;align-items:center;gap:4px"><i style="width:10px;height:10px;border-radius:50%;background:${x.c};display:inline-block"></i>${x.l}</span>`).join('')}<span>red dot = migraine</span><span>pink ring = period</span><span>dashed = period expected</span><span>pink heart = ovulation</span></div>`}
   else{const y=mcMonth.getFullYear();let h='';for(let m=0;m<12;m++){h+=`<tr><th>${new Date(y,m,1).toLocaleDateString('en-GB',{month:'short'})}</th>`;const n=new Date(y,m+1,0).getDate();for(let d=1;d<=31;d++){if(d>n){h+='<td style="background:none"></td>';continue}const k=dk(new Date(y,m,d)),c=col(k);h+=`<td class="${pain[k]?'mig':''}" style="${c?'background:'+c:''}" title="${k}"></td>`}h+='</tr>'}
     $('#mcal').innerHTML=`<div class="mnav"><button type="button" data-mcnav="-12" aria-label="Previous year">‹</button><strong>${y}</strong><button type="button" data-mcnav="12" aria-label="Next year">›</button></div><div class="yr"><table role="img" aria-label="Mood for each day of ${y}">${h}</table></div><p class="mute" style="margin:8px 0 0">Each square is a day, coloured by mood. Red outline = migraine.</p>`}}
+/* migraine forecast: known risk factors, weighted by what comes before YOUR migraines */
+const FACT={per:{pts:2,lbl:d=>d},pres:{pts:1.5},pres2:{pts:2.5},sleep:{pts:1.5},poor:{pts:1},late:{pts:.5},stress:{pts:1.5},meal:{pts:1},water:{pts:.5},coffee:{pts:.5},warn:{pts:3},ov:{pts:.5},hum:{pts:.5},prev:{pts:.5}};
+function learnLift(){const {pain}=dayMap();const mig=k=>pain[k]||pain[dk(addD(pd(k),1))];const ks=Object.keys(S.days);if(ks.length<14)return {};
+  const nm=ks.filter(mig).length;if(nm<3)return {};const base=nm/ks.length;const cy=cycleInfo();const test={per:k=>cy.win.has(k),sleep:k=>parseFloat(S.days[k].sleep)<6,poor:k=>S.days[k].sq==='Poor',stress:k=>['4','5 High'].includes(S.days[k].stress),meal:k=>S.days[k].meals&&(!S.days[k].meals.includes('Breakfast')||!S.days[k].meals.includes('Lunch')),
+   pres:k=>(S.wx||{})[k]?.dp<=-3,hum:k=>(S.wx||{})[k]?.hum>=80,coffee:k=>S.days[k].cafLast>='16:00',late:k=>S.days[k].bed&&S.days[k].bed<'12:00'};
+  const out={};for(const[f,fn]of Object.entries(test)){const sub=ks.filter(k=>{try{return fn(k)}catch(e){return false}});if(sub.length>=4){out[f]=Math.max(.5,Math.min(3,(sub.filter(mig).length/sub.length)/base))}}return out}
+function riskFor(k,isToday){const cy=cycleInfo(),d=S.days[k]||{},w=(S.wx||{})[k],L=learnLift(),why=[];let sc=0;const add=(f,txt,pts)=>{const v=(pts??FACT[f].pts)*(L[f]||1);sc+=v;why.push({txt,v})};
+  const t=pd(dk(new Date())),day=pd(k);
+  if(cy.next){for(let c=-1;c<3;c++){const st=addD(cy.next,c*cy.len);const off=Math.round((day-st)/864e5);if(off>=-2&&off<=3){add('per',off<0?`Period due in ${-off} day${off<-1?'s':''}`:off===0?'Period expected':`Period day ${off+1}`);break}}}
+  if(cy.on.has(k)&&!why.some(x=>x.txt.startsWith('Period'))&&cy.win.has(k))add('per','First days of your period');
+  if(cy.ovp.has(k)||d.ov)add('ov','Around ovulation');
+  const dp=isToday&&w?w.dp:(S.wxFc||{})[k];if(dp!=null){if(dp<=-6)add('pres2',`Pressure dropping ${Math.abs(dp)} hPa`);else if(dp<=-3)add('pres',`Pressure dropping ${Math.abs(dp)} hPa`)}
+  if(isToday){if(w&&w.hum>=80)add('hum','Very humid');
+    const sl=parseFloat(d.sleep);if(!isNaN(sl)&&sl<6)add('sleep',`Only ${sl} h of sleep`);if(d.sq==='Poor')add('poor','Poor sleep');if(d.bed&&d.bed<'12:00')add('late','Late night');
+    if(['4','5 High'].includes(d.stress))add('stress','High stress');
+    const hr=new Date().getHours();if(hr>=11&&!(d.meals||[]).includes('Breakfast')&&d.meals)add('meal','Skipped breakfast');if(hr>=15&&d.meals&&!(d.meals||[]).includes('Lunch'))add('meal','Skipped lunch');
+    if(hr>=15&&(wl(d)??0)<1)add('water','Not much water yet');if(d.cafLast&&d.cafLast>='16:00')add('coffee','Late coffee');
+    const pre=(S.pre||[]).find(p=>Date.now()-new Date(p.at)<12*3600e3&&new Date(p.at)<=new Date());if(pre)add('warn','You logged warning signs');
+    const y=S.days[dk(addD(t,-1))]||{};if(parseFloat(y.sleep)<6&&!(parseFloat(d.sleep)>=0))add('sleep','Short sleep recently',.8)}
+  const lvl=sc>=4?3:sc>=2?2:sc>=0.9?1:0;return{sc,lvl,why:why.sort((a,b)=>b.v-a.v),learned:Object.keys(L).length>0}}
+function renderForecast(){const t=new Date(),tk=dk(t);if(ongoing()){$('#fcCard').hidden=true;return}$('#fcCard').hidden=false;const r=riskFor(tk,true);
+  const LV=['Low chance today','A little more likely today','Medium chance today','High chance today'];
+  const face=r.lvl>=3?'sad':r.lvl===2?'calm':'smile';const acc=r.lvl>=2?['rain']:r.lvl===0?['sun']:[];
+  const tip=r.lvl>=3?'Be extra gentle today: drink water, eat regularly, take breaks from screens, and keep your migraine medicine with you.':r.lvl===2?'A good day for water, regular meals and an early night.':'Looking good! Keep up the water and regular meals.';
+  const days=[...Array(6)].map((_,i)=>{const d=addD(t,i),k=dk(d),rr=i?riskFor(k,false):r;const ic=rr.why.some(x=>/Period/.test(x.txt))?'period':rr.why.some(x=>/Pressure/.test(x.txt))?'pressure':'';
+    return `<div class="l${rr.lvl}" title="${esc(rr.why.map(x=>x.txt).join(', '))}">${i?esc(d.toLocaleDateString('en-GB',{weekday:'short'})):'Today'}<b></b><small>${ic}</small></div>`}).join('');
+  const banner=r.lvl>=2?`<div class="fcbanner" role="status"><span class="bell" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z" fill="#f08ea0"/><path d="M10 20a2 2 0 0 0 4 0" fill="#c4466e"/></svg></span><span>${r.lvl>=3?'Be careful today!':'Take it easy today'}</span></div>`:'';
+  $('#fc').innerHTML=banner+`<div class="fcw"><span class="fcc-wrap">${mascot({face,acc}).replace('class="mascot"','class="mascot fcc"')}</span><div><p class="fcl">${LV[r.lvl]}</p><div class="fcm" aria-hidden="true"><i class="${r.lvl>=1?'on'+Math.max(1,r.lvl):''}"></i><i class="${r.lvl>=2?'on'+r.lvl:''}"></i><i class="${r.lvl>=3?'on3':''}"></i></div></div></div>
+    ${r.why.length?`<div class="fcr">${r.why.slice(0,5).map(x=>`<span>${esc(x.txt)}</span>`).join('')}</div>`:''}
+    <p class="cynote" style="margin-top:12px">♥ ${esc(tip)}</p>
+    <p class="f" style="margin:14px 0 0">Next days</p><div class="fcd" role="list">${days}</div>
+    <p class="mute" style="margin:10px 0 0;font-size:13px">${r.learned?'Weighted by what usually comes before your own migraines. ':'It learns what matters for you as you log more days. '}An estimate, not a promise.</p>`;
+  if(r.lvl>=3&&S.alertSeen!==tk&&$('#mm').hidden&&$('#pre').hidden){$('#alrtCloud').innerHTML=mascot({face:'calm',acc:['rain']});$('#alrtLvl').textContent='Your migraine chance is high today, because of:';
+    $('#alrtWhy').innerHTML=r.why.slice(0,4).map(x=>`<span>${esc(x.txt)}</span>`).join('');$('#alrt').hidden=false;try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}setTimeout(()=>$('#alrtOk').focus(),50)}}
+$('#alrtOk').addEventListener('click',()=>{S.alertSeen=dk(new Date());$('#alrt').hidden=true;save('Take care today ♥')});
 /* my cycle card */
 function renderCycle(){const cy=cycleInfo(),t=pd(dk(new Date())),td=S.days[dk(t)]||{};const fd=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});const inD=d=>Math.round((d-t)/864e5);
   const btns=`<div class="cyb"><button type="button" data-qper="1" aria-pressed="${!!(td.per&&td.per!=='Not on my period')}">I have my period today</button><button type="button" data-qov="1" aria-pressed="${!!td.ov}">Ovulation today</button></div>`;
