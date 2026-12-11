@@ -1204,7 +1204,7 @@ function renderCycle(){const cy=cycleInfo(),t=pd(dk(new Date())),td=S.days[dk(t)
   else if(oIn===0){big='Ovulation day (estimate)';phase='Ovulation';sub=`Next period in ${nIn} days (${fd(cy.next)}).`}
   else if(oIn!=null&&oIn>0&&oIn<=5){big=`Ovulation in ${oIn} day${oIn>1?'s':''}`;phase='Fertile window';sub=`Expected around ${fd(cy.ovNext)}. Next period in ${nIn} days.`}
   else{big=`Period in ${nIn} days`;phase=day<ovDay?'Follicular phase':'Luteal phase';sub=`Expected ${fd(cy.next)}.${oIn!=null&&oIn>0?` Ovulation in ${oIn} days.`:''}`}
-  if(nIn!=null&&nIn>=0&&nIn<=2)note='Your migraine-prone days are starting: 2 days before to 3 days after your period starts. Drink water, sleep well and keep Rizaliv close.';
+  if(nIn!=null&&nIn>=0&&nIn<=2)note='Your migraine-prone days are starting: 2 days before to 3 days after your period starts. Drink water, sleep well and keep your migraine medicine close.';
   else if(cy.onToday&&Math.round((t-pd([...cy.starts].reverse().find(k=>k<=dk(t))))/864e5)<=2)note='First days of your period are migraine-prone days for many people. Be gentle with yourself.';
   if(!cy.known)sub+=' (Predictions get better after two periods.)';
   const bigH=esc(big).replace(/(\d+)( days?)/,'<span class="cyn">$1</span>$2');
