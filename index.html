@@ -265,7 +265,7 @@ nav .tabbar>button[aria-current=page]{color:#c4466e}nav button[aria-current=page
 .warn{background:light-dark(#fff0f4,#3a1d26);border-color:#f3a1b5}
 .card[class*=" t"]:not(#cycleCard)>h2::after{content:'♥';margin-left:auto;color:#ffb3c4;font-size:16px}
 #toast{background:#c4466e;color:#fff}
-.fcw{display:flex;gap:14px;align-items:center}.fcw svg.fcc{width:96px;height:80px;flex:none}
+.fcw{display:flex;gap:14px;align-items:center}.fcw svg.fcc{width:96px;height:80px;flex:none}.fcw>span{flex:none;display:block;width:80px}.fcw>span svg.fcc{width:80px;height:66px}
 .fcl{font:600 23px Fredoka,Nunito,sans-serif;margin:0;color:light-dark(#9c2f4e,#ffd0dc);line-height:1.2}
 .fcm{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px;max-width:180px}.fcm i{height:9px;border-radius:999px;background:light-dark(#ffe1ea,#4a2a33)}
 .fcm i.on1{background:#f7b6c8}.fcm i.on2{background:#f0839f}.fcm i.on3{background:#d9406c}
@@ -293,6 +293,30 @@ nav .tabbar>button[aria-current=page]{color:#c4466e}nav button[aria-current=page
 .mbar div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;font-weight:700;color:light-dark(#8f2848,#ffd6e0)}
 .mbar span{width:70%;background:#f08ea0;border-radius:10px 10px 4px 4px;min-height:4px}.mbar b{font-size:14px;margin-bottom:4px}
 .dsum p{margin:4px 0;font-size:15px}
+.gear{position:absolute;top:12px;right:12px;min-height:40px;width:40px;border-radius:50%;background:light-dark(rgba(255,255,255,.8),rgba(0,0,0,.25));color:#c4466e;display:grid;place-items:center;padding:0;z-index:2}.gear svg{width:21px;height:21px}
+.hero{position:relative}
+#actions{margin-top:16px}#actions .hotbtn{margin-top:0!important}
+.swipe{transition:height .25s;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:18px -14px 0;padding:6px 14px 6px;scrollbar-width:none;align-items:flex-start}.swipe::-webkit-scrollbar{display:none}
+.swipe>.card{flex:0 0 calc(100% - 8px);scroll-snap-align:center;margin:0!important;min-width:0}
+.sdots{display:flex;justify-content:center;gap:6px;margin:6px 0 4px}.sdots button{width:30px;min-height:30px;border-radius:999px;background:none;padding:0;display:grid;place-items:center}.sdots button i{width:8px;height:8px;border-radius:999px;background:#ffc2d2;display:block;transition:width .2s}.sdots button[aria-current=true] i{width:22px;background:#e86a8a}
+#homeList{margin-top:14px}
+.uhide{display:none!important}
+.card.col>h2{cursor:pointer;user-select:none}.card.col>h2{white-space:nowrap}.card.col>h2 .hsum{margin-left:auto;overflow:hidden;text-overflow:ellipsis;font:700 13px Nunito,sans-serif;color:var(--mute);text-align:right;padding-left:8px}
+.card.col>h2 .chev{width:10px;height:10px;border-right:2.5px solid #e86a8a;border-bottom:2.5px solid #e86a8a;transform:rotate(45deg);margin:0 4px 4px 10px;transition:transform .2s;flex:none}.card.col.open>h2 .chev{transform:rotate(-135deg);margin-top:6px;margin-bottom:0}
+.card.col:not(.open)>*:not(h2){display:none!important}.card.col:not(.open){padding-bottom:16px}.card.col:not(.open)>h2{margin:0}.card.col>h2::after{display:none}
+.card.col.open>h2 .hsum{display:none}
+.hq{min-height:30px;width:30px;border-radius:50%;background:light-dark(#fff,rgba(0,0,0,.25));color:#c4466e;font:800 15px Nunito,sans-serif;padding:0;flex:none;margin-left:8px}
+.card:not(.col)>h2 .hq{margin-left:auto}.card.col>h2 .hq{margin-left:8px}
+.ovl{position:fixed;inset:0;background:rgba(60,20,35,.45);z-index:17;display:flex;align-items:flex-end}.ovl[hidden]{display:none}
+.sheet2{background:var(--card);border-radius:28px 28px 0 0;max-height:88vh;overflow:auto;width:100%;max-width:560px;margin:0 auto;padding:20px 18px calc(24px + env(safe-area-inset-bottom));animation:up .25s ease-out}
+.hel{display:grid;gap:8px}.hel div{display:flex;align-items:center;gap:10px;background:light-dark(#fff3f6,rgba(0,0,0,.22));border-radius:16px;padding:6px 6px 6px 12px}
+.hel label{flex:1;display:flex;align-items:center;gap:10px;font-weight:700;min-height:44px}.hel input{width:22px;min-height:22px;accent-color:#e86a8a}
+.hel button{min-height:44px;width:44px;border-radius:50%;background:light-dark(#fff,rgba(0,0,0,.25));font-size:18px;padding:0;color:#c4466e}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-weight:700;min-height:44px}
+.sw input{appearance:none;-webkit-appearance:none;width:52px;min-height:30px;height:30px;border-radius:999px;background:light-dark(#f3d3dc,#5a3440);position:relative;border:0;padding:0;flex:none;cursor:pointer;transition:background .2s}
+.sw input::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}.sw input:checked{background:#e86a8a}.sw input:checked::after{transform:translateX(22px)}
+:root[data-big] body{zoom:1.13}
+:root[data-nohelp] .hq{display:none}
 #toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;display:flex;align-items:center;gap:12px;white-space:nowrap}#toast.canundo{pointer-events:auto}#toast .undo{background:#fff;color:#c4466e;min-height:34px;padding:0 14px;border-radius:999px;font-weight:800}
 #toast.on{opacity:1}
 /* migraine mode: near-black, dim, huge targets */
@@ -309,32 +333,38 @@ nav .tabbar>button[aria-current=page]{color:#c4466e}nav button[aria-current=page
 </style>
 <main>
 <section data-v="today">
-  <div class="hero"><div style="min-width:0"><p class="mute" id="todayLbl" style="margin:0"></p><h1 id="hi">Migraine diary</h1><p class="bubble" id="bubble"></p><p id="status">Loading…</p><button type="button" class="link" id="nameCloud" style="width:auto;min-height:36px;padding:0;margin-top:4px;text-align:left">Give your cloud a name</button><form id="nameForm" hidden style="margin-top:8px;gap:6px"><label class="mute" for="cloudIn" style="position:absolute;left:-9999px">Cloud name</label><input id="cloudIn" maxlength="16" placeholder="e.g. Nuvola" style="min-height:44px"><button class="btn" type="submit" style="margin:0;width:auto;padding:0 16px;min-height:44px">Save</button></form><button type="button" class="btn" id="instBtn" hidden style="width:auto;padding:0 20px;margin-top:10px;min-height:44px">Install app</button></div><button type="button" id="mascot" aria-label="Your cloud. Tap to rename" style="background:none;padding:0;min-height:0;border-radius:30px"></button></div>
+  <div class="hero"><button type="button" class="gear" data-go="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><div style="min-width:0"><p class="mute" id="todayLbl" style="margin:0"></p><h1 id="hi">Migraine diary</h1><p class="bubble" id="bubble"></p><p id="status">Loading…</p><button type="button" class="link" id="nameCloud" style="width:auto;min-height:36px;padding:0;margin-top:4px;text-align:left">Give your cloud a name</button><form id="nameForm" hidden style="margin-top:8px;gap:6px"><label class="mute" for="cloudIn" style="position:absolute;left:-9999px">Cloud name</label><input id="cloudIn" maxlength="16" placeholder="e.g. Nuvola" style="min-height:44px"><button class="btn" type="submit" style="margin:0;width:auto;padding:0 16px;min-height:44px">Save</button></form><button type="button" class="btn" id="instBtn" hidden style="width:auto;padding:0 20px;margin-top:10px;min-height:44px">Install app</button></div><button type="button" id="mascot" aria-label="Your cloud. Tap to rename" style="background:none;padding:0;min-height:0;border-radius:30px"></button></div>
   <div id="liveBanner"></div><div id="missNow"></div>
-  <div class="card t5" id="tipCard" style="margin-top:22px"><h2>Today’s tip</h2><div id="tip"></div></div>
-  <div class="card t1" id="goalCard" style="margin-top:22px"><h2>Daily goals</h2><div id="goals"></div></div>
-  <div class="card t1" id="fcCard" style="margin-top:22px"><h2>Migraine forecast</h2><div id="fc"></div></div>
-  <div class="card t1" id="cycleCard" style="margin-top:22px"><h2>My cycle</h2><div id="cyc"></div></div>
-  <div class="card" id="quick" style="margin-top:22px;position:relative"><span class="peek" aria-hidden="true"></span><h2>Today</h2><p class="mute" style="margin:0">Tap each medicine once you've taken it.</p><div id="sleepBtn" style="margin:6px 0 10px"></div>
+  <div id="actions">
+  <button class="hotbtn" id="goMM" style="margin-top:14px">I have a migraine now</button>
+  <button class="soft" id="goPre">I feel a migraine coming</button><button class="link" id="goBr">1-minute calm breathing</button><div id="preNow"></div><div id="goodNow"></div><div id="recapNow"></div>
+  <button class="link" id="goAttack">Log a past migraine in detail</button>
+  </div>
+  <div class="swipe" id="swipe" tabindex="0" aria-label="Tip, forecast and cycle. Swipe to see more">
+  <div class="card t5" id="tipCard"><h2>Today’s tip</h2><div id="tip"></div></div>
+  <div class="card t1" id="fcCard"><h2>Migraine forecast</h2><div id="fc"></div></div>
+  <div class="card t1" id="cycleCard"><h2>My cycle</h2><div id="cyc"></div></div>
+  </div><div class="sdots" id="sdots"></div>
+  <div id="homeList">
+  <div class="card col t1" id="goalCard"><h2>Daily goals</h2><div id="goals"></div></div>
+  <div class="card col" id="quick" style="position:relative"><span class="peek" aria-hidden="true"></span><h2>Today</h2><p class="mute" style="margin:0">Tap each medicine once you've taken it.</p><div id="sleepBtn" style="margin:6px 0 10px"></div>
     <p class="f" id="l-qMood" style="margin-top:4px">Your mood today</p><div class="moodrow" id="qMood" role="group" aria-labelledby="l-qMood"></div><div class="moodkey" aria-hidden="true"><span>very low</span><span>steady</span><span>very high</span></div>
     <p class="f" id="l-qSt" style="margin-top:16px">Stress right now</p><div class="strow" id="qStress" role="group" aria-labelledby="l-qSt"></div><div class="moodkey" aria-hidden="true"><span>relaxed</span><span>very stressed</span></div>
     <p class="f" style="margin-top:16px">Meals today</p><div class="meals" id="qMeals"></div>
     <p class="f" style="margin-top:16px">Medicine today</p><div id="medList" class="ml"></div><div class="qk" id="qk" style="margin-top:12px"></div><p class="f" style="margin-top:16px">Water and coffee today</p><div class="dr" id="drinks"></div>
     <p class="mute" id="wxLine" style="margin:10px 0 0"></p>
     <div id="heads"></div></div>
-  <button class="hotbtn" id="goMM" style="margin-top:14px">I have a migraine now</button>
-  <button class="soft" id="goPre">I feel a migraine coming</button><button class="link" id="goBr">1-minute calm breathing</button><div id="preNow"></div><div id="goodNow"></div><div id="recapNow"></div>
-  <button class="link" id="goAttack">Log a past migraine in detail</button>
-  <div class="card" style="margin-top:8px">
+  <div class="card col" id="calCard">
     <h2>Last 5 weeks</h2>
     <div class="cal" id="cal" role="list" aria-label="Pain calendar, last five weeks"></div>
     <div class="legend mute"><span>Darker = worse pain</span><span>● = acute medicine</span><span>Gold line = period</span><span>Dashed = period expected</span><span>Gold dot = ovulation</span></div>
     <div class="stats" id="miniStats"></div>
   </div>
-  <div class="card t4" id="gardenCard" style="position:relative"><span class="peek p2" aria-hidden="true"></span><h2>Your garden</h2><div id="garden"></div></div>
-  <div class="card" id="weekCard"><h2>Your week</h2><div id="week"></div></div>
+  <div class="card col t4 uhide" id="gardenCard" hidden style="position:relative"><span class="peek p2" aria-hidden="true"></span><h2>Your garden</h2><div id="garden"></div></div>
+  <div class="card col" id="weekCard"><h2>Your week</h2><div id="week"></div></div>
+  <div id="ciWrap">
   <div class="card t2" id="ciCard"><h2>Check-ins today</h2><div id="ciStatus"></div></div>
-  <form class="card" id="dayForm" novalidate>
+  <form class="card col" id="dayForm" novalidate>
     <h2>Daily check-in</h2>
     <p class="mute" style="margin:0">30 seconds a day, on good days too. Open each part, fill what you like, then save.</p>
     <label class="f" for="dDate">Day</label><input type="date" id="dDate">
@@ -372,6 +402,9 @@ nav .tabbar>button[aria-current=page]{color:#c4466e}nav button[aria-current=page
     <label class="f" for="dNote">Anything else</label><textarea id="dNote" placeholder="Food, events, anything unusual"></textarea></details>
     <button class="btn" type="submit">Save check-in</button>
   </form>
+  </div>
+  </div>
+  <button type="button" class="ghost" id="editHome" style="width:100%;margin-top:6px">Edit Today screen</button>
 </section>
 
 <section data-v="attack" hidden>
@@ -443,6 +476,23 @@ nav .tabbar>button[aria-current=page]{color:#c4466e}nav button[aria-current=page
     <div class="list" id="qList"></div><p class="mute" style="margin:8px 0 0">Open questions appear at the top of your summary and PDF.</p></div>
   <div class="card"><h2>Summary for your doctor</h2><p class="f" id="l-repLang" style="margin-top:4px">Report language</p><div class="chips" id="repLang" role="group" aria-labelledby="l-repLang" style="margin-bottom:10px"></div><button class="btn" type="button" id="docGo" style="margin:4px 0 14px">Doctor visit mode</button>
     <label class="mute" for="iSum">Copy and paste it into a message or show it at your appointment.</label><textarea id="iSum" rows="11" readonly style="margin-top:8px"></textarea><button class="btn" type="button" id="iCopy">Copy summary</button><button class="ghost" type="button" id="iPdf" style="width:100%;margin-top:8px">Download PDF report</button><p class="note" id="pdfNote" aria-live="polite"></p></div>
+</section>
+
+<section data-v="settings" hidden>
+  <div class="top"><h1>Settings</h1><button type="button" class="ghost" data-go="today">Done</button></div>
+  <div class="card t1"><h2>You</h2>
+    <label class="f" for="setName">Your name</label><input id="setName" maxlength="30">
+    <label class="f" for="setCloud">Your cloud’s name</label><input id="setCloud" maxlength="16" placeholder="e.g. Nuvola"></div>
+  <div class="card t3" id="setDaily"><h2>Everyday</h2>
+    <p class="f" style="margin-top:4px">Water goal</p><div class="wg" id="setWater" style="margin-top:0"></div>
+    <div id="setCheckSlot"></div>
+    <div class="sw"><span>Cosy night mode after 22:00</span><input type="checkbox" id="setNight" role="switch"></div>
+    <div class="sw"><span>Bigger text</span><input type="checkbox" id="setBig" role="switch"></div>
+    <div class="sw"><span>Vibrate on taps</span><input type="checkbox" id="setHap" role="switch"></div>
+    <div class="sw"><span>Show “?” helpers on cards</span><input type="checkbox" id="setHelp" role="switch"></div></div>
+  <div class="card t2"><h2>Reports</h2><p class="f" style="margin-top:4px">Doctor summary and PDF language</p><div class="seg" id="setLang"><button type="button" data-setlang="en">English</button><button type="button" data-setlang="it">Italiano</button></div></div>
+  <div class="card t4"><h2>Today screen</h2><p class="mute" style="margin:0">Choose which cards you see and in what order.</p><button class="btn" type="button" id="editHome2">Edit Today screen</button></div>
+  <div id="setMore"></div>
 </section>
 
 <section data-v="meds" hidden>
@@ -526,6 +576,12 @@ nav .tabbar>button[aria-current=page]{color:#c4466e}nav button[aria-current=page
   <button class="btn" type="button" id="alrtOk">Thanks, I’ll be careful ♥</button></div></div>
 <div id="docv" hidden role="dialog" aria-modal="true" aria-labelledby="docT"><div class="hcin">
   <div class="top"><h2 id="docT">Doctor visit</h2><button type="button" class="ghost" id="docX">Close</button></div><div id="docBody"></div></div></div>
+<div id="homeEd" hidden role="dialog" aria-modal="true" aria-labelledby="homeEdT" class="ovl"><div class="sheet2">
+  <div class="top"><h2 id="homeEdT">Edit Today screen</h2><button type="button" class="ghost" id="homeEdX">Done</button></div>
+  <p class="mute" style="margin:4px 0 0">Untick to hide a card. Use the arrows to move it up or down.</p>
+  <p class="f">Swipe cards at the top</p><div class="hel" id="heSwipe"></div><p class="f">Cards below</p><div class="hel" id="heList"></div>
+  <button type="button" class="link" id="homeReset" style="margin-top:10px">Reset to the original layout</button></div></div>
+<div id="helpS" hidden role="dialog" aria-modal="true" aria-labelledby="helpT" class="ovl"><div class="sheet2"><div class="top"><h2 id="helpT"></h2><button type="button" class="ghost" id="helpX">Got it</button></div><p id="helpB" style="margin:8px 0 0;font-size:17px;line-height:1.55"></p></div></div>
 <div id="toast" role="status"></div>
 
 <script type="application/json" id="state">{"meds":[],"days":{},"attacks":[],"name":""}</script>
@@ -675,11 +731,11 @@ function doseInfo(id){const m=medById(id);if(!m)return null;const now=new Date()
 
 /* saving */
 let tSave;
-function save(msg){const u=undoReady;undoReady=null;persist();toast(msg||'Saved',u&&u!==JSON.stringify(S)?u:null);render()}
+function save(msg){const u=undoReady;undoReady=null;persist();haptic();toast(msg||'Saved',u&&u!==JSON.stringify(S)?u:null);render()}
 function persist(){try{localStorage.setItem(K,JSON.stringify(S));const d=dk(new Date());if(localStorage.getItem(K+'-snapday')!==d){localStorage.setItem(K+'-snap',JSON.stringify(S));localStorage.setItem(K+'-snapday',d)}}catch(e){$('#status').textContent='Could not save on this phone: storage is full or blocked.'}}
 
 /* navigation */
-const VIEWS=['today','attack','diary','insights','meds'];
+const VIEWS=['today','attack','diary','insights','meds','settings'];
 function show(v){if(v==='mode'){openMM();v='today'}if(v==='pre'){setTimeout(()=>openPre(),50);v='today'}if(v==='checkin'){setTimeout(()=>$('#dayForm').scrollIntoView({block:'start'}),120);v='today'}if(!VIEWS.includes(v))v='today';
   $$('section[data-v]').forEach(s=>s.hidden=s.dataset.v!==v);
   $$('nav button').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
@@ -967,7 +1023,7 @@ function showErr(where,e){console.error(e);let b=$('#errBox');if(!b){b=document.
   b.textContent='Something went wrong ('+where+': '+(e&&e.message||e)+'). Please send a screenshot of this to Claude.';}
 function safe(fn,name){try{fn()}catch(e){showErr(name,e)}}
 window.addEventListener('error',e=>showErr('page',e.error||e.message));
-function render(){safe(applyNight,'night');safe(renderTime,'time');safe(renderTip,'tip');safe(renderGoals,'goals');safe(renderToday,'today');safe(renderForecast,'forecast');safe(renderCycle,'cycle');safe(renderRecap,'recap');safe(renderRecapTeaser,'recap');safe(renderCI,'checkins');safe(renderGarden,'garden');safe(renderGood,'good');safe(renderMC,'calendar');safe(renderDiary,'diary');safe(renderInsights,'insights');safe(renderMidas,'midas');safe(renderMeds,'meds');safe(renderLabs,'labs');safe(renderAppt,'appt');fillMedSelect();renderMM()}
+function render(){safe(applyNight,'night');safe(applyPrefs,'prefs');safe(renderTime,'time');safe(renderTip,'tip');safe(renderGoals,'goals');safe(renderToday,'today');safe(renderForecast,'forecast');safe(renderCycle,'cycle');safe(renderRecap,'recap');safe(renderRecapTeaser,'recap');safe(renderCI,'checkins');safe(renderGarden,'garden');safe(renderGood,'good');safe(renderMC,'calendar');safe(renderDiary,'diary');safe(renderInsights,'insights');safe(renderMidas,'midas');safe(renderMeds,'meds');safe(renderLabs,'labs');safe(renderAppt,'appt');fillMedSelect();renderMM();safe(homeSum,'home');safe(renderSettings,'settings');safe(updDot,'dots')}
 
 /* events */
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='attack'&&!editId)loadAttack(null);show(b.dataset.go)});
@@ -986,6 +1042,7 @@ $('#aAddDose').addEventListener('click',()=>{const m=$('#aMed').value;const di=m
 $('#aCancel').addEventListener('click',()=>{loadAttack(null);show('diary')});
 $('#sHead').addEventListener('keydown',e=>{const z=e.target.closest('.z');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleZone(z.dataset.z)}});
 document.addEventListener('click',e=>{
+  {const h=e.target.closest('.card.col>h2');if(h&&!e.target.closest('[data-hhelp]')){const c=h.parentElement;c.classList.toggle('open');const cfg=homeCfg();S.home={...cfg,open:{...cfg.open,[c.id]:c.classList.contains('open')}};persist();haptic(6);return}}
   const z=e.target.closest('#sHead .z');if(z)return toggleZone(z.dataset.z);
   const c=e.target.closest('.chip');if(c){const g=c.parentElement;const on=c.getAttribute('aria-pressed')==='true';
     if(!g.dataset.multi)g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed',String(!on));
@@ -999,10 +1056,13 @@ document.addEventListener('click',e=>{
   if(ds.skipm){const k=dk(new Date());const d=S.days[k]=S.days[k]||{};(d.skipped??={})[ds.skipm]=true;save('Marked as skipped');return}
   if(ds.missm){const[k,key]=ds.missm.split('|');const d=S.days[k]=S.days[k]||{};(d.missed??={})[key]=true;save('Noted as missed');return}
   if(ds.yday){const[k,key]=ds.yday.split('|');const d=S.days[k]=S.days[k]||{};d.daily=(d.daily||[]).filter(x=>x!==key);d.daily.push(key);if(d.missed)delete d.missed[key];save('Ticked for yesterday ♥');return}
+  if(ds.go&&!e.target.closest('#nav')){show(ds.go);haptic(6);return}
+  if(ds.hhelp){const h=HHELP[ds.hhelp];$('#helpT').textContent=h[0];$('#helpB').textContent=h[1];$('#helpS').hidden=false;$('#helpX').focus();return}
+  if(ds.dot){$('#'+ds.dot).scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});return}
   if(ds.wgoal){S.waterGoal=+ds.wgoal;save('Water goal: '+ds.wgoal+' L');return}
   if(ds.mmstart){openMM('pain');return}
   if(ds.ci){setCI(ds.ci);return}
-  if(ds.cigo){loadDay(dk(new Date()));setCI(ds.cigo);$('#dayForm').scrollIntoView({block:'start',behavior:'smooth'});return}
+  if(ds.cigo){loadDay(dk(new Date()));setCI(ds.cigo);$('#dayForm').classList.add('open');$('#dayForm').scrollIntoView({block:'start',behavior:'smooth'});return}
   if(ds.mcv){mcView=ds.mcv;renderMC();return}
   if(ds.mcnav){mcMonth=new Date(mcMonth.getFullYear(),mcMonth.getMonth()+(+ds.mcnav),1);renderMC();return}
   if(ds.mcday){loadDay(ds.mcday);show('today');setCI('all');setTimeout(()=>$('#dayForm').scrollIntoView({block:'start'}),60);return}
@@ -1141,7 +1201,7 @@ $('#bRestore').addEventListener('click',e=>{const t=e.currentTarget;if(!pendingR
   const B=Object.assign({meds:[],days:{},attacks:[],midas:[],labs:[],qs:[],appt:{},pre:[],wx:{}},pendingRestore),C=S;const byId=(a,b)=>{const m=new Map();[...(a||[]),...(b||[])].forEach(x=>m.set(x.id||JSON.stringify(x),x));return[...m.values()]};
   const days={...B.days};for(const[k,v]of Object.entries(C.days||{}))days[k]={...(days[k]||{}),...Object.fromEntries(Object.entries(v).filter(([,x])=>x!==''&&x!=null&&!(Array.isArray(x)&&!x.length)))};
   const keepC={};for(const[k2,v2]of Object.entries(C))if(v2!=null&&typeof v2!=='object')keepC[k2]=v2;S=Object.assign({},B,keepC,{replaceMeds:undefined,days,attacks:byId(B.attacks,C.attacks).sort((x,y)=>x.start<y.start?-1:1),meds:B.replaceMeds?[...B.meds.map(m=>{const o=(C.meds||[]).find(x=>x.id===m.id);return o?{...m,stock:m.stock??o.stock,stockAt:m.stockAt??o.stockAt,max:m.max||o.max,gap:m.gap||o.gap,per:m.per||o.per}:m}),...(C.meds||[]).filter(m=>!B.meds.some(x=>x.id===m.id||x.name.toLowerCase()===m.name.toLowerCase()))]:byId(B.meds,C.meds),pre:byId(B.pre,C.pre),labs:byId(B.labs,C.labs),qs:byId(B.qs,C.qs),midas:[...(B.midas||[]),...(C.midas||[])],wx:{...(B.wx||{}),...(C.wx||{})},
-    name:C.name||B.name,card:{...(B.card||{}),...(C.card||{})},loc:C.loc||B.loc,firstUse:[B.firstUse,C.firstUse].filter(Boolean).sort()[0],medCheck:C.medCheck||B.medCheck,repLang:C.repLang||B.repLang});pendingRestore=null;t.hidden=true;delete t.dataset.armed;$('#bNote').textContent='Backup added to your diary.';loadDay(dk(new Date()));save('Backup added')});
+    name:C.name||B.name,card:{...(B.card||{}),...(C.card||{})},loc:C.loc||B.loc,firstUse:[B.firstUse,C.firstUse].filter(Boolean).sort()[0],medCheck:C.medCheck||B.medCheck,repLang:C.repLang||B.repLang,home:C.home||B.home,big:C.big??B.big,haptic:C.haptic??B.haptic,helpers:C.helpers??B.helpers,night:C.night??B.night});pendingRestore=null;t.hidden=true;delete t.dataset.armed;$('#bNote').textContent='Backup added to your diary.';loadDay(dk(new Date()));save('Backup added')});
 $('#bCopy').addEventListener('click',()=>copy(JSON.stringify(S,null,1)));
 
 /* cute icons on card headings and check-in parts */
@@ -1152,7 +1212,7 @@ const ICONS={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.
  note:'<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>',spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',chart:'<path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/>',
  head:'<path d="M12 3a7 7 0 0 0-7 7c0 2.5 1 4 2 5v5h7v-3h2a2 2 0 0 0 2-2v-2l2-1-2-3a7 7 0 0 0-6-6z"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
  flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1A3.5 3.5 0 0 0 7 18z"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',clip:'<rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/>'};
-const ICMAP=[['Today’s tip','spark'],['Daily goals','heart'],['When your migraines happen','cal'],['Doctor visit','clip'],['Migraine forecast','cloud'],['My cycle','drop'],['Monthly recap','spark'],['recap is ready','spark'],['health card','heart'],['movement and sleep','sun'],['Check-ins','sun'],['Your garden','heart'],['Mood calendar','cal'],['nice moment','spark'],['Ask Claude','spark'],['Your week','spark'],['Today','sun'],['Last 5 weeks','cal'],['Daily check-in','heart'],['Morning check-in','sun'],['Evening check-in','moon'],['One nice thing','spark'],['Mood','smile'],['Sleep','moon'],['Your day','sun'],['Cycle','drop'],['Period','drop'],['Notes','note'],['Overview','chart'],['Where it hurts','head'],['Possible triggers','bolt'],['What helps','heart'],['Warning signs','bell'],['Daily medicine','pill'],['Medicine','pill'],['Saved','pill'],['MIDAS','clip'],['Blood tests','flask'],['appointment','cal'],['Summary','note'],['Backup','cloud']];
+const ICMAP=[['You','heart'],['Everyday','sun'],['Reports','note'],['Today screen','cal'],['Today’s tip','spark'],['Daily goals','heart'],['When your migraines happen','cal'],['Doctor visit','clip'],['Migraine forecast','cloud'],['My cycle','drop'],['Monthly recap','spark'],['recap is ready','spark'],['health card','heart'],['movement and sleep','sun'],['Check-ins','sun'],['Your garden','heart'],['Mood calendar','cal'],['nice moment','spark'],['Ask Claude','spark'],['Your week','spark'],['Today','sun'],['Last 5 weeks','cal'],['Daily check-in','heart'],['Morning check-in','sun'],['Evening check-in','moon'],['One nice thing','spark'],['Mood','smile'],['Sleep','moon'],['Your day','sun'],['Cycle','drop'],['Period','drop'],['Notes','note'],['Overview','chart'],['Where it hurts','head'],['Possible triggers','bolt'],['What helps','heart'],['Warning signs','bell'],['Daily medicine','pill'],['Medicine','pill'],['Saved','pill'],['MIDAS','clip'],['Blood tests','flask'],['appointment','cal'],['Summary','note'],['Backup','cloud']];
 const TINT=[['My health card','t1'],['movement and sleep','t4'],['Today','t1'],['Your week','t5'],['Last 5 weeks','t3'],['Daily check-in','t2'],['Ask Claude','t3'],['Overview','t1'],['Where it hurts','t2'],['Mood','t3'],['Period and migraine','t1'],['Daily medicine','t4'],['Warning signs','t5'],['Sleep and screens','t3'],['Possible triggers','t2'],['What helps','t4'],['MIDAS','t5'],['For my next appointment','t3'],['Summary for your doctor','t1'],['Blood tests','t4'],['Backup','t3'],['Saved','t1']];
 function decorate(){$$('.peek').forEach((p,i)=>p.innerHTML=miniCloud(i?'sleep':'smile'));$('#mmCloud')&&($('#mmCloud').innerHTML=mascot({face:'pain'}));$$('.card>h2').forEach(h=>{const t=h.textContent;const m=TINT.find(([k])=>t.includes(k));if(m)h.parentElement.classList.add(m[1])});$$('.card>h2,.acc>summary').forEach(h=>{if(h.querySelector('.ic'))return;const t=h.textContent;const m=ICMAP.find(([k])=>t.includes(k));if(m)h.insertAdjacentHTML('afterbegin',`<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[m[1]]}</svg></span>`)})}
 function hearts(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<10;i++){const h=document.createElement('div');h.className='heart';h.style.left=(35+Math.random()*30)+'%';h.style.setProperty('--dx',(Math.random()*160-80)+'px');h.style.setProperty('--r',(Math.random()*60-30)+'deg');h.style.animationDelay=(i*0.05)+'s';
@@ -1210,7 +1270,7 @@ function renderCI(){const k=dk(new Date()),d=S.days[k]||{};const row=(done,lbl,s
 function flower(c,i){const r=[0,72,144,216,288].map(a=>{const x=12+5.2*Math.cos((a+i*13)*Math.PI/180),y=11+5.2*Math.sin((a+i*13)*Math.PI/180);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="${c}"/>`}).join('');
   return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14v8" stroke="#7fb58f" stroke-width="1.8" stroke-linecap="round"/><path d="M12 19q3-3 5-2-2 3-5 2z" fill="#9fd0a9"/>${r}<circle cx="12" cy="11" r="2.6" fill="#f5d27a"/></svg>`}
 const checkedIn=d=>!!(d&&(d.amDone||d.pmDone||(d.m7!==''&&d.m7!=null)||d.sleep||d.sq));
-function renderGarden(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),n=new Date(y,m+1,0).getDate(),tk=dk(t);let c=0,h='';
+function renderGarden(){if(!$('#garden'))return;const t=new Date(),y=t.getFullYear(),m=t.getMonth(),n=new Date(y,m+1,0).getDate(),tk=dk(t);let c=0,h='';
   const lead=(new Date(y,m,1).getDay()+6)%7;for(let i=0;i<lead;i++)h+='<div></div>';
   for(let d=1;d<=n;d++){const k=dk(new Date(y,m,d)),dd=S.days[k];const on=checkedIn(dd);if(on)c++;
     h+=`<div title="${k}">${on?flower(dd.m7!==''&&dd.m7!=null?M7.find(x=>x.v===+dd.m7).c:'#f2a7b0',d):k<tk?'<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="19" rx="6" ry="2.5" fill="#d8b9a8" opacity=".6"/></svg>':''}<span class="n">${d}</span></div>`}
@@ -1228,6 +1288,54 @@ function renderMC(){CYC=cycleInfo();$$('.seg [data-mcv]').forEach(b=>b.setAttrib
     $('#mcal').innerHTML=`<div class="mnav"><button type="button" data-mcnav="-1" aria-label="Previous month">‹</button><strong>${esc(mcMonth.toLocaleDateString('en-GB',{month:'long',year:'numeric'}))}</strong><button type="button" data-mcnav="1" aria-label="Next month">›</button></div><div class="mc">${h}</div><div class="legend mute" style="margin-top:8px">${M7.map(x=>`<span style="display:inline-flex;align-items:center;gap:4px"><i style="width:10px;height:10px;border-radius:50%;background:${x.c};display:inline-block"></i>${x.l}</span>`).join('')}<span>red dot = migraine</span><span>pink ring = period</span><span>dashed = period expected</span><span>pink heart = ovulation</span></div>`}
   else{const y=mcMonth.getFullYear();let h='';for(let m=0;m<12;m++){h+=`<tr><th>${new Date(y,m,1).toLocaleDateString('en-GB',{month:'short'})}</th>`;const n=new Date(y,m+1,0).getDate();for(let d=1;d<=31;d++){if(d>n){h+='<td style="background:none"></td>';continue}const k=dk(new Date(y,m,d)),c=col(k);h+=`<td class="${pain[k]?'mig':''}" style="${c?'background:'+c:''}" title="${k}"></td>`}h+='</tr>'}
     $('#mcal').innerHTML=`<div class="mnav"><button type="button" data-mcnav="-12" aria-label="Previous year">‹</button><strong>${y}</strong><button type="button" data-mcnav="12" aria-label="Next year">›</button></div><div class="yr"><table role="img" aria-label="Mood for each day of ${y}">${h}</table></div><p class="mute" style="margin:8px 0 0">Each square is a day, coloured by mood. Red outline = migraine.</p>`}}
+/* home layout, settings, help, haptics */
+const HOME_SW=[['tip','tipCard','Today’s tip'],['fc','fcCard','Migraine forecast'],['cycle','cycleCard','My cycle']];
+const HOME_LI=[['goals','goalCard','Daily goals'],['today','quick','Today: mood, medicine, water'],['calendar','calCard','Last 5 weeks'],['week','weekCard','Your week'],['checkin','ciWrap','Check-ins']];
+const OPEN0={goalCard:true,quick:true};
+function homeCfg(){const h=S.home||{};return{sw:(h.sw&&h.sw.length===HOME_SW.length)?h.sw:HOME_SW.map(x=>x[0]),li:(h.li&&h.li.length===HOME_LI.length)?h.li:HOME_LI.map(x=>x[0]),hide:h.hide||[],open:h.open||{}}}
+function applyHome(){const c=homeCfg();const sw=$('#swipe'),li=$('#homeList');
+  c.sw.forEach(k=>{const it=HOME_SW.find(x=>x[0]===k);const el=$('#'+it[1]);sw.appendChild(el);el.classList.toggle('uhide',c.hide.includes(k))});
+  c.li.forEach(k=>{const it=HOME_LI.find(x=>x[0]===k);const el=$('#'+it[1]);li.appendChild(el);el.classList.toggle('uhide',c.hide.includes(k))});
+  $$('.card.col').forEach(el=>{const o=c.open[el.id];el.classList.toggle('open',o===undefined?!!OPEN0[el.id]:o)});renderDots()}
+function renderDots(){const cards=[...$('#swipe').children].filter(x=>!x.classList.contains('uhide')&&!x.hidden);$('#sdots').innerHTML=cards.length>1?cards.map((c,i)=>`<button type="button" data-dot="${c.id}" aria-label="Show ${esc(c.querySelector('h2')?.textContent.replace('?','').trim()||'card '+(i+1))}"><i></i></button>`).join(''):'';updDot()}
+function updDot(){const sw=$('#swipe');const cards=[...sw.children].filter(x=>!x.classList.contains('uhide')&&!x.hidden);let best=0,bd=1e9;cards.forEach((c,i)=>{const d=Math.abs(c.offsetLeft-sw.scrollLeft-14);if(d<bd){bd=d;best=i}});if(cards[best])sw.style.height=(cards[best].offsetHeight+12)+'px';$$('#sdots button').forEach((b,i)=>b.setAttribute('aria-current',String(i===best)))}
+function homeSum(){const t=new Date(),tk=dk(t),td=S.days[tk]||{};const sl=S.meds.filter(m=>DAILY.includes(m.kind)).flatMap(slots);const g=goalsToday();const {pain}=dayMap();
+  const wk=[...Array(7)].map((_,i)=>dk(addD(t,-i))).filter(k=>pain[k]).length;let c5=0;for(let i=0;i<35;i++)if(pain[dk(addD(t,-i))])c5++;
+  const mth=(()=>{let n=0;const y=t.getFullYear(),m=t.getMonth();for(let d=1;d<=t.getDate();d++)if(checkedIn(S.days[dk(new Date(y,m,d))]))n++;return n})();
+  const mv=td.m7!==''&&td.m7!=null?m7l(td.m7).toLowerCase():'no mood yet';
+  const sums={goalCard:`${g.filter(x=>x.ok).length}/4 done`,quick:`${mv} · medicine ${sl.filter(x=>hasSlot(td,x.key)||(td.skipped||{})[x.key]).length}/${sl.length}`,calCard:`${c5} in 5 wks`,weekCard:`${wk} this week`,dayForm:`${td.amDone?'♥':'○'} am · ${td.pmDone?'♥':'○'} pm`};
+  for(const[id,txt]of Object.entries(sums)){const h=$('#'+id+'>h2 .hsum');if(h)h.textContent=txt}}
+const HHELP={tipCard:['Today’s tip','One tip chosen from your own diary: your sleep, cycle, pressure, water, meals and missed doses. Tap “More tips” to see the others.'],
+ fcCard:['Migraine forecast','Your chance of a migraine today and the next 5 days, from your cycle, the air-pressure forecast, sleep, stress, meals, water, coffee and warning signs. Once you have logged a few migraines it learns what matters most for you. It is an estimate, not a promise.'],
+ cycleCard:['My cycle','Your cycle day, when your next period and ovulation are expected, and whether your period is late. Tap “I have my period today” on every day of your period so the predictions stay accurate. Ovulation is an estimate: about 14 days before the next period.'],
+ goalCard:['Daily goals','Four small things for a good day: your water goal, three meals, all your daily medicine and a check-in. Change the water goal here or in Settings.'],
+ quick:['Today','Your quick taps for the day: mood, stress, meals, each dose of medicine, and water and coffee. Each tap is saved straight away, and you can undo it.'],
+ calCard:['Last 5 weeks','Each circle is a day. Darker pink means worse pain, a dot means you took a migraine medicine, a ring means your period.'],
+ weekCard:['Your week','The last 7 days at a glance: migraine days, your usual mood, medicine, check-ins and water.'],
+ ciCard:['Check-ins','A quick morning check-in (sleep and mood) and an evening one (your day, cycle and one nice thing). Tap Start to open it.'],
+ dayForm:['Daily check-in','Fill in what you like, then tap Save. “Same as yesterday” copies the day before.']};
+function addHelpers(){$$('.card>h2').forEach(h=>{const id=h.parentElement.id;if(HHELP[id]&&!h.querySelector('.hq'))h.insertAdjacentHTML('beforeend',`<button type="button" class="hq" data-hhelp="${id}" aria-label="What is ${esc(HHELP[id][0])}?">?</button>`);
+  if(h.parentElement.classList.contains('col')&&!h.querySelector('.chev'))h.insertAdjacentHTML('beforeend','<span class="hsum"></span><span class="chev" aria-hidden="true"></span>')})}
+function applyPrefs(){document.documentElement.toggleAttribute('data-big',!!S.big);document.documentElement.toggleAttribute('data-nohelp',S.helpers===false)}
+function haptic(n){if(S.haptic!==false){try{navigator.vibrate&&navigator.vibrate(n||12)}catch(e){}}}
+function renderSettings(){$('#setName').value=S.name||'';$('#setCloud').value=S.cloudName||'';$('#setNight').checked=S.night!==false;$('#setBig').checked=!!S.big;$('#setHap').checked=S.haptic!==false;$('#setHelp').checked=S.helpers!==false;
+  $('#setWater').innerHTML=[1.5,2,2.5].map(v=>`<button type="button" data-wgoal="${v}" aria-pressed="${(S.waterGoal||1.5)===v}">${v} L</button>`).join('');
+  $$('[data-setlang]').forEach(b=>b.setAttribute('aria-pressed',String((S.repLang||'en')===b.dataset.setlang)))}
+function renderHomeEd(){const c=homeCfg();const row=(grp,k,lbl,i,n)=>`<div><label><input type="checkbox" data-heshow="${k}" ${c.hide.includes(k)?'':'checked'}>${esc(lbl)}</label><button type="button" data-hemove="${grp}|${k}|-1" aria-label="Move ${esc(lbl)} up" ${i===0?'disabled':''}>↑</button><button type="button" data-hemove="${grp}|${k}|1" aria-label="Move ${esc(lbl)} down" ${i===n-1?'disabled':''}>↓</button></div>`;
+  $('#heSwipe').innerHTML=c.sw.map((k,i)=>row('sw',k,HOME_SW.find(x=>x[0]===k)[2],i,c.sw.length)).join('');$('#heList').innerHTML=c.li.map((k,i)=>row('li',k,HOME_LI.find(x=>x[0]===k)[2],i,c.li.length)).join('')}
+function openHomeEd(){renderHomeEd();$('#homeEd').hidden=false;$('#homeEdX').focus()}
+$('#editHome').addEventListener('click',openHomeEd);$('#editHome2').addEventListener('click',openHomeEd);
+$('#homeEdX').addEventListener('click',()=>{$('#homeEd').hidden=true;show('today')});
+$('#homeReset').addEventListener('click',()=>{S.home={};persist();applyHome();renderHomeEd();toast('Layout reset')});
+$('#homeEd').addEventListener('click',e=>{const m=e.target.closest('[data-hemove]');if(m){const[g,k,d]=m.dataset.hemove.split('|');const c=homeCfg();const arr=[...c[g]];const i=arr.indexOf(k),j=i+(+d);if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];S.home={...c,[g]:arr};persist();applyHome();renderHomeEd();haptic(8)}
+  if(e.target.id==='homeEd')$('#homeEd').hidden=true});
+$('#homeEd').addEventListener('change',e=>{const c=e.target.closest('[data-heshow]');if(!c)return;const h=homeCfg();const k=c.dataset.heshow;const hide=c.checked?h.hide.filter(x=>x!==k):[...h.hide,k];S.home={...h,hide};persist();applyHome();haptic(8)});
+$('#helpX').addEventListener('click',()=>$('#helpS').hidden=true);$('#helpS').addEventListener('click',e=>{if(e.target.id==='helpS')$('#helpS').hidden=true});
+$('#swipe').addEventListener('scroll',()=>{clearTimeout(updDot.t);updDot.t=setTimeout(updDot,60)},{passive:true});
+$('#swipe').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const cards=[...$('#swipe').children].filter(x=>!x.classList.contains('uhide')&&!x.hidden);const cur=[...$$('#sdots button')].findIndex(b=>b.getAttribute('aria-current')==='true');const n=Math.max(0,Math.min(cards.length-1,cur+(e.key==='ArrowRight'?1:-1)));cards[n]?.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})});
+$('#setName').addEventListener('change',e=>{S.name=e.target.value.trim();save('Saved')});$('#setCloud').addEventListener('change',e=>{S.cloudName=e.target.value.trim();save('Saved')});
+[['#setNight','night'],['#setBig','big'],['#setHap','haptic'],['#setHelp','helpers']].forEach(([id,k])=>$(id).addEventListener('change',e=>{S[k]=e.target.checked;applyPrefs();save(e.target.checked?'On':'Off')}));
+$('#setLang').addEventListener('click',e=>{const b=e.target.closest('[data-setlang]');if(b){S.repLang=b.dataset.setlang;save(S.repLang==='it'?'Reports in Italian':'Reports in English')}});
 /* cosy night mode: soft and dark after 22:00 */
 function applyNight(){const h=new Date().getHours(),on=S.night!==false&&(h>=22||h<5);document.documentElement.toggleAttribute('data-cosy',on);if(on)document.documentElement.dataset.theme='dark';else if(document.documentElement.dataset.theme==='dark'&&document.documentElement.hasAttribute('data-autodark'))delete document.documentElement.dataset.theme;document.documentElement.toggleAttribute('data-autodark',on)}
 /* doctor visit mode */
@@ -1399,7 +1507,8 @@ setTimeout(()=>wxToday(),1500);
 setInterval(()=>{if(document.visibilityState==='visible')safe(renderToday,'today')},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){wxToday();renderToday();renderMM()}});
 if(!S.meds.length&&!S.attacks.length&&!Object.keys(S.days).length)setTimeout(()=>{show('meds');const n=$('#bNote');n.textContent='Welcome! To bring your entries over, choose your backup file under “Restore from a backup file”.';$('#bFile').scrollIntoView({block:'center'})},300);
-loadDay(dk(new Date()));loadAttack(null);render();decorate();show(location.hash.slice(1));
+{$('#gardenCard').remove();const more=$('#setMore');more.appendChild($('#hcCard'));more.appendChild($('#bDl').closest('.card'));const chk=$('#mCheck');const slot=$('#setCheckSlot');[chk.previousElementSibling,chk,chk.nextElementSibling].forEach(n=>slot.appendChild(n))}
+loadDay(dk(new Date()));loadAttack(null);render();decorate();addHelpers();applyHome();homeSum();show(location.hash.slice(1));
 const moodRO=new ResizeObserver(()=>moodDraw());moodRO.observe($('#moodFig'));
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!=='mode')show(h)});
 $('#status').textContent='Saved on this phone';
