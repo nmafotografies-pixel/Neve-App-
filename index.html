@@ -214,6 +214,14 @@ section:not([hidden]){animation:enter .28s ease-out}@keyframes enter{from{opacit
 .mc button.per{box-shadow:0 0 0 3px var(--gold)}.mc button.pred{outline:2px dashed var(--gold);outline-offset:-3px}
 .mc button.ovd::before{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .cyh{display:grid;gap:6px;margin-top:10px}.cyh div{display:flex;justify-content:space-between;background:light-dark(rgba(255,255,255,.75),rgba(0,0,0,.22));border-radius:14px;padding:8px 12px;font-size:15px}
+.cyw{display:flex;gap:16px;align-items:center}.cyw svg{width:132px;height:132px;flex:none}
+.cyw .big{font:600 24px Fredoka,Nunito,sans-serif;line-height:1.15;margin:0}.cyw .sub{margin:6px 0 0;font-size:15px}
+.cyp{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;font-weight:800;font-size:13px;background:light-dark(#fff,rgba(0,0,0,.25))}
+.cyb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.cyb button{min-height:50px;border-radius:16px;background:light-dark(rgba(255,255,255,.8),rgba(0,0,0,.22));font-weight:700;font-size:14px}
+.cyb button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
+.cynote{margin:12px 0 0;font-size:14px;background:light-dark(#fff,rgba(0,0,0,.25));border-radius:14px;padding:8px 12px}
+@media(max-width:360px){.cyw{flex-direction:column;align-items:flex-start}}
 #toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 #toast.on{opacity:1}
 /* migraine mode: near-black, dim, huge targets */
@@ -232,13 +240,14 @@ section:not([hidden]){animation:enter .28s ease-out}@keyframes enter{from{opacit
 <section data-v="today">
   <div class="hero"><div style="min-width:0"><p class="mute" id="todayLbl" style="margin:0"></p><h1 id="hi">Migraine diary</h1><p class="bubble" id="bubble"></p><p id="status">Loading…</p><button type="button" class="link" id="nameCloud" style="width:auto;min-height:36px;padding:0;margin-top:4px;text-align:left">Give your cloud a name</button><form id="nameForm" hidden style="margin-top:8px;gap:6px"><label class="mute" for="cloudIn" style="position:absolute;left:-9999px">Cloud name</label><input id="cloudIn" maxlength="16" placeholder="e.g. Nuvola" style="min-height:44px"><button class="btn" type="submit" style="margin:0;width:auto;padding:0 16px;min-height:44px">Save</button></form><button type="button" class="btn" id="instBtn" hidden style="width:auto;padding:0 20px;margin-top:10px;min-height:44px">Install app</button></div><button type="button" id="mascot" aria-label="Your cloud. Tap to rename" style="background:none;padding:0;min-height:0;border-radius:30px"></button></div>
   <div id="liveBanner"></div><div id="missNow"></div>
+  <div class="card t1" id="cycleCard" style="margin-top:22px"><h2>My cycle</h2><div id="cyc"></div></div>
   <div class="card" id="quick" style="margin-top:22px;position:relative"><span class="peek" aria-hidden="true"></span><h2>Today</h2><p class="mute" style="margin:0">Tap each medicine once you've taken it.</p><div id="sleepBtn" style="margin:6px 0 10px"></div>
     <p class="f" id="l-qMood" style="margin-top:4px">Your mood today</p><div class="moodrow" id="qMood" role="group" aria-labelledby="l-qMood"></div><div class="moodkey" aria-hidden="true"><span>very low</span><span>steady</span><span>very high</span></div>
     <p class="f" id="l-qSt" style="margin-top:16px">Stress right now</p><div class="strow" id="qStress" role="group" aria-labelledby="l-qSt"></div><div class="moodkey" aria-hidden="true"><span>relaxed</span><span>very stressed</span></div>
     <p class="f" style="margin-top:16px">Meals today</p><div class="meals" id="qMeals"></div>
     <p class="f" style="margin-top:16px">Medicine today</p><div id="medList" class="ml"></div><div class="qk" id="qk" style="margin-top:12px"></div><p class="f" style="margin-top:16px">Water and coffee today</p><div class="dr" id="drinks"></div>
     <p class="mute" id="wxLine" style="margin:10px 0 0"></p>
-    <p class="mute" id="cycleLine" style="margin:10px 0 0"></p><div id="heads"></div></div>
+    <div id="heads"></div></div>
   <button class="hotbtn" id="goMM" style="margin-top:14px">I have a migraine now</button>
   <button class="soft" id="goPre">I feel a migraine coming</button><button class="link" id="goBr">1-minute calm breathing</button><div id="preNow"></div><div id="goodNow"></div><div id="recapNow"></div>
   <button class="link" id="goAttack">Log a past migraine in detail</button>
@@ -558,12 +567,12 @@ function cycleInfo(){const on=new Set(Object.keys(S.days).filter(k=>S.days[k].pe
   const gaps=[];for(let i=1;i<starts.length;i++){const g=Math.round((pd(starts[i])-pd(starts[i-1]))/864e5);if(g>=18&&g<=45)gaps.push(g)}
   const len=gaps.length?Math.round(gaps.reduce((a,b)=>a+b,0)/gaps.length):28;const today=pd(dk(new Date()));
   const last=starts.at(-1);let next=null;if(last){next=addD(pd(last),len);while(next<=addD(today,-3)&&!on.has(dk(today)))next=addD(next,len)}
-  const cycDay=last?Math.round((today-pd(last))/864e5)+1:null;
+  const cycDay=last?Math.round((today-pd(last))/864e5)+1:null;const due=last?addD(pd(last),len):null;const late=due&&!on.has(dk(today))&&today>due?Math.round((today-due)/864e5):0;
   const win=new Set();for(const st of starts)for(let i=-2;i<=3;i++)win.add(dk(addD(pd(st),i)));
   const pred=new Set();if(next)for(let c=0;c<3;c++)for(let i=0;i<plen;i++){const k=dk(addD(next,c*len+i));if(!on.has(k))pred.add(k)}
   const ovp=new Set();if(next){for(let c=0;c<3;c++)ovp.add(dk(addD(next,c*len-14)))}let ovNext=next?addD(next,-14):null;if(ovNext&&ovNext<today)ovNext=addD(ovNext,len);
   const hist=runs.map((r,i)=>({start:r[0],days:Math.round((pd(r.at(-1))-pd(r[0]))/864e5)+1,cycle:i<runs.length-1?Math.round((pd(runs[i+1][0])-pd(r[0]))/864e5):null}));
-  return{starts,len,plen,known:gaps.length>0,next,win,pred,on,ovp,ovNext,cycDay,hist,onToday:on.has(dk(today))}}
+  return{due,late,starts,len,plen,known:gaps.length>0,next,win,pred,on,ovp,ovNext,cycDay,hist,onToday:on.has(dk(today))}}
 /* dose limits: uses only the limits she typed in */
 function allDoses(){const out=[];for(const a of S.attacks)for(const x of a.doses||[]){if(!x.t)continue;let d=new Date(a.start.slice(0,10)+'T'+x.t);if(d<new Date(a.start)-36e5)d=addD(d,1);out.push({m:x.m,at:d})}return out.sort((a,b)=>a.at-b.at)}
 function doseInfo(id){const m=medById(id);if(!m)return null;const now=new Date(),today=dk(now);
@@ -653,15 +662,13 @@ function renderToday(){const t=new Date();$('#todayLbl').textContent=t.toLocaleD
   $('#medList').innerHTML=slotsAll.length?slotsAll.map((x,i)=>{const on=hasSlot(td,x.key),sk=!!(td.skipped||{})[x.key];const at=(td.dailyAt||{})[x.key];
     const late=!on&&!sk&&x.time&&hhmm()>addMin(x.time,60);const st=on?('taken'+(at?' at '+at:'')):sk?'skipped today':late?'missed? it was due at '+x.time:(x.time?'due at '+x.time:'today');const meal=x.m.afterMeal?(/night$/.test(x.label)?'Dinner':/afternoon$/.test(x.label)?'Lunch':'Breakfast'):null;const eat=meal&&!on&&!sk&&!(td.meals||[]).includes(meal)?`<span class="eat">after ${meal.toLowerCase()}: eat first</span>`:'';
     return `<div class="mrow${on||sk?' done':''}${late?' late':''}"><span class="pi" style="--pc:${PCOL[i%PCOL.length]}">${on?chk:pill}</span><div class="tx"><strong>${esc(x.label)}</strong><span>${esc(st)}</span>${eat}</div>${on||sk?`<button type="button" class="sk" data-undo="${esc(x.key)}">Undo</button>`:`<button type="button" class="sk" data-skipm="${esc(x.key)}">Skip</button><button type="button" class="take" data-qdaily="${esc(x.key)}">Taken</button>`}</div>`}).join(''):'<p class="mute" style="margin:0">Add your daily medicines in the Medicine tab to tick them off here.</p>';
-  $('#qk').innerHTML=`<button type="button" data-qper="1" aria-pressed="${!!(td.per&&td.per!=='Not on my period')}">I have my period today</button><button type="button" data-qov="1" aria-pressed="${!!td.ov}">Ovulation today</button><button type="button" data-qwalk="1" aria-pressed="${!!(td.move&&td.move.length)}">I moved today (walk, sport…)</button>`;
+  $('#qk').innerHTML=`<button type="button" data-qwalk="1" aria-pressed="${!!(td.move&&td.move.length)}">I moved today (walk, sport…)</button>`;
   {const chkT=S.medCheck||'22:00';const yk=dk(addD(t,-1)),yd=S.days[yk]||{};
    const undone=d=>slotsAll.filter(x=>!hasSlot(d,x.key)&&!(d.skipped||{})[x.key]&&!(d.missed||{})[x.key]);
    let box='';const ty=(S.firstUse&&yk>=S.firstUse)?undone(yd):[];const tn=hhmm()>=chkT?undone(td):[];
    if(tn.length)box+=`<div class="missbox"><h2 style="margin:0 0 4px">Before bed: anything missed?</h2><p class="mute" style="margin:0 0 8px">Not ticked yet today:</p><div class="ml">${tn.map(x=>`<div class="mrow"><div class="tx"><strong>${esc(x.label)}</strong><span>${x.time?'due at '+esc(x.time):'today'}</span></div><button type="button" class="sk" data-missm="${esc(tk+'|'+x.key)}">Missed it</button><button type="button" class="take" data-qdaily="${esc(x.key)}">Taken</button></div>`).join('')}</div></div>`;
    if(ty.length)box+=`<div class="missbox"><h2 style="margin:0 0 4px">Yesterday</h2><p class="mute" style="margin:0 0 8px">These weren’t ticked. Did you take them?</p><div class="ml">${ty.map(x=>`<div class="mrow"><div class="tx"><strong>${esc(x.label)}</strong><span>${x.time?'due at '+esc(x.time):''}</span></div><button type="button" class="sk" data-missm="${esc(yk+'|'+x.key)}">Missed it</button><button type="button" class="take" data-yday="${esc(yk+'|'+x.key)}">Taken</button></div>`).join('')}</div></div>`;
    $('#missNow').innerHTML=box}
-  {const fd=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});const inD=d=>Math.round((d-pd(tk))/864e5);
-   $('#cycleLine').textContent=cy.starts.length?(cy.onToday?`Period day ${cy.cycDay}.`:`Cycle day ${cy.cycDay}.`)+(cy.next?` Next period around ${fd(cy.next)}${inD(cy.next)>0?` (in ${inD(cy.next)} days)`:''}.`:'')+(cy.ovNext&&!cy.onToday?` Ovulation around ${fd(cy.ovNext)}.`:'')+(cy.known?` Your cycle is about ${cy.len} days, periods about ${cy.plen} days.`:' Assuming a 28-day cycle until you log two periods.'):'Tap “I have my period today” each day of your period, and the app will learn your cycle.'}
   const {pain,meds}=dayMap();let s=addD(pd(dk(t)),-34);while(s.getDay()!==1)s=addD(s,-1);
   let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<b aria-hidden="true">${x}</b>`).join('');
   for(let d=s;d<=t||d.getDay()!==1;d=addD(d,1)){const k=dk(d),p=pain[k]||0;
@@ -867,7 +874,7 @@ function showErr(where,e){console.error(e);let b=$('#errBox');if(!b){b=document.
   b.textContent='Something went wrong ('+where+': '+(e&&e.message||e)+'). Please send a screenshot of this to Claude.';}
 function safe(fn,name){try{fn()}catch(e){showErr(name,e)}}
 window.addEventListener('error',e=>showErr('page',e.error||e.message));
-function render(){safe(renderToday,'today');safe(renderRecap,'recap');safe(renderRecapTeaser,'recap');safe(renderCI,'checkins');safe(renderGarden,'garden');safe(renderGood,'good');safe(renderMC,'calendar');safe(renderDiary,'diary');safe(renderInsights,'insights');safe(renderMidas,'midas');safe(renderMeds,'meds');safe(renderLabs,'labs');safe(renderAppt,'appt');fillMedSelect();renderMM()}
+function render(){safe(renderToday,'today');safe(renderCycle,'cycle');safe(renderRecap,'recap');safe(renderRecapTeaser,'recap');safe(renderCI,'checkins');safe(renderGarden,'garden');safe(renderGood,'good');safe(renderMC,'calendar');safe(renderDiary,'diary');safe(renderInsights,'insights');safe(renderMidas,'midas');safe(renderMeds,'meds');safe(renderLabs,'labs');safe(renderAppt,'appt');fillMedSelect();renderMM()}
 
 /* events */
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='attack'&&!editId)loadAttack(null);show(b.dataset.go)});
@@ -1050,7 +1057,7 @@ const ICONS={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.
  note:'<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>',spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',chart:'<path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/>',
  head:'<path d="M12 3a7 7 0 0 0-7 7c0 2.5 1 4 2 5v5h7v-3h2a2 2 0 0 0 2-2v-2l2-1-2-3a7 7 0 0 0-6-6z"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
  flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1A3.5 3.5 0 0 0 7 18z"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',clip:'<rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/>'};
-const ICMAP=[['Monthly recap','spark'],['recap is ready','spark'],['health card','heart'],['movement and sleep','sun'],['Check-ins','sun'],['Your garden','heart'],['Mood calendar','cal'],['nice moment','spark'],['Ask Claude','spark'],['Your week','spark'],['Today','sun'],['Last 5 weeks','cal'],['Daily check-in','heart'],['Morning check-in','sun'],['Evening check-in','moon'],['One nice thing','spark'],['Mood','smile'],['Sleep','moon'],['Your day','sun'],['Cycle','drop'],['Period','drop'],['Notes','note'],['Overview','chart'],['Where it hurts','head'],['Possible triggers','bolt'],['What helps','heart'],['Warning signs','bell'],['Daily medicine','pill'],['Medicine','pill'],['Saved','pill'],['MIDAS','clip'],['Blood tests','flask'],['appointment','cal'],['Summary','note'],['Backup','cloud']];
+const ICMAP=[['My cycle','drop'],['Monthly recap','spark'],['recap is ready','spark'],['health card','heart'],['movement and sleep','sun'],['Check-ins','sun'],['Your garden','heart'],['Mood calendar','cal'],['nice moment','spark'],['Ask Claude','spark'],['Your week','spark'],['Today','sun'],['Last 5 weeks','cal'],['Daily check-in','heart'],['Morning check-in','sun'],['Evening check-in','moon'],['One nice thing','spark'],['Mood','smile'],['Sleep','moon'],['Your day','sun'],['Cycle','drop'],['Period','drop'],['Notes','note'],['Overview','chart'],['Where it hurts','head'],['Possible triggers','bolt'],['What helps','heart'],['Warning signs','bell'],['Daily medicine','pill'],['Medicine','pill'],['Saved','pill'],['MIDAS','clip'],['Blood tests','flask'],['appointment','cal'],['Summary','note'],['Backup','cloud']];
 const TINT=[['My health card','t1'],['movement and sleep','t4'],['Today','t1'],['Your week','t5'],['Last 5 weeks','t3'],['Daily check-in','t2'],['Ask Claude','t3'],['Overview','t1'],['Where it hurts','t2'],['Mood','t3'],['Period and migraine','t1'],['Daily medicine','t4'],['Warning signs','t5'],['Sleep and screens','t3'],['Possible triggers','t2'],['What helps','t4'],['MIDAS','t5'],['For my next appointment','t3'],['Summary for your doctor','t1'],['Blood tests','t4'],['Backup','t3'],['Saved','t1']];
 function decorate(){$$('.peek').forEach((p,i)=>p.innerHTML=miniCloud(i?'sleep':'smile'));$('#mmCloud')&&($('#mmCloud').innerHTML=mascot({face:'pain'}));$$('.card>h2').forEach(h=>{const t=h.textContent;const m=TINT.find(([k])=>t.includes(k));if(m)h.parentElement.classList.add(m[1])});$$('.card>h2,.acc>summary').forEach(h=>{if(h.querySelector('.ic'))return;const t=h.textContent;const m=ICMAP.find(([k])=>t.includes(k));if(m)h.insertAdjacentHTML('afterbegin',`<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[m[1]]}</svg></span>`)})}
 function hearts(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<10;i++){const h=document.createElement('div');h.className='heart';h.style.left=(35+Math.random()*30)+'%';h.style.setProperty('--dx',(Math.random()*160-80)+'px');h.style.setProperty('--r',(Math.random()*60-30)+'deg');h.style.animationDelay=(i*0.05)+'s';
@@ -1125,6 +1132,33 @@ function renderMC(){CYC=cycleInfo();$$('.seg [data-mcv]').forEach(b=>b.setAttrib
     $('#mcal').innerHTML=`<div class="mnav"><button type="button" data-mcnav="-1" aria-label="Previous month">‹</button><strong>${esc(mcMonth.toLocaleDateString('en-GB',{month:'long',year:'numeric'}))}</strong><button type="button" data-mcnav="1" aria-label="Next month">›</button></div><div class="mc">${h}</div><div class="legend mute" style="margin-top:8px">${M7.map(x=>`<span style="display:inline-flex;align-items:center;gap:4px"><i style="width:10px;height:10px;border-radius:50%;background:${x.c};display:inline-block"></i>${x.l}</span>`).join('')}<span>red dot = migraine</span><span>gold ring = period</span><span>dashed = period expected</span><span>gold dot = ovulation</span></div>`}
   else{const y=mcMonth.getFullYear();let h='';for(let m=0;m<12;m++){h+=`<tr><th>${new Date(y,m,1).toLocaleDateString('en-GB',{month:'short'})}</th>`;const n=new Date(y,m+1,0).getDate();for(let d=1;d<=31;d++){if(d>n){h+='<td style="background:none"></td>';continue}const k=dk(new Date(y,m,d)),c=col(k);h+=`<td class="${pain[k]?'mig':''}" style="${c?'background:'+c:''}" title="${k}"></td>`}h+='</tr>'}
     $('#mcal').innerHTML=`<div class="mnav"><button type="button" data-mcnav="-12" aria-label="Previous year">‹</button><strong>${y}</strong><button type="button" data-mcnav="12" aria-label="Next year">›</button></div><div class="yr"><table role="img" aria-label="Mood for each day of ${y}">${h}</table></div><p class="mute" style="margin:8px 0 0">Each square is a day, coloured by mood. Red outline = migraine.</p>`}}
+/* my cycle card */
+function renderCycle(){const cy=cycleInfo(),t=pd(dk(new Date())),td=S.days[dk(t)]||{};const fd=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});const inD=d=>Math.round((d-t)/864e5);
+  const btns=`<div class="cyb"><button type="button" data-qper="1" aria-pressed="${!!(td.per&&td.per!=='Not on my period')}">I have my period today</button><button type="button" data-qov="1" aria-pressed="${!!td.ov}">Ovulation today</button></div>`;
+  if(!cy.starts.length){$('#cyc').innerHTML=`<p style="margin:0">Tap “I have my period today” on each day of your period. After a couple of periods, your cloud will predict the next one and your ovulation.</p>`+btns;return}
+  const L=cy.len,day=Math.max(1,Math.min(cy.cycDay,L+30)),ovDay=L-14+1;
+  // ring
+  const R=52,C=2*Math.PI*R,seg=(a,b,col,w)=>{const s1=Math.max(0,a-1)/L,s2=Math.min(L,b)/L;return `<circle cx="66" cy="66" r="${R}" fill="none" stroke="${col}" stroke-width="${w||12}" stroke-dasharray="${(s2-s1)*C} ${C}" stroke-dashoffset="${-s1*C}" transform="rotate(-90 66 66)" stroke-linecap="butt"/>`};
+  const ang=((Math.min(day,L)-0.5)/L)*2*Math.PI-Math.PI/2,mx=66+R*Math.cos(ang),my=66+R*Math.sin(ang);
+  const oa=((ovDay-0.5)/L)*2*Math.PI-Math.PI/2;
+  const ring=`<svg viewBox="0 0 132 132" role="img" aria-label="Cycle day ${cy.cycDay} of about ${L}"><circle cx="66" cy="66" r="${R}" fill="none" stroke="light-dark(rgba(255,255,255,.9),rgba(0,0,0,.25))" stroke-width="12"/>${seg(1,cy.plen,'#f08ea0')}${seg(ovDay-5,ovDay+1,'#9fd8c4')}
+    <circle cx="${(66+R*Math.cos(oa)).toFixed(1)}" cy="${(66+R*Math.sin(oa)).toFixed(1)}" r="5" fill="#d9b77a" stroke="#fff" stroke-width="2"/>
+    <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="9" fill="var(--acc)" stroke="#fff" stroke-width="3"/>
+    <text x="66" y="62" text-anchor="middle" style="font:600 12px Nunito,sans-serif;fill:var(--mute)">${cy.onToday?'period day':'cycle day'}</text><text x="66" y="88" text-anchor="middle" style="font:600 32px Fredoka,Nunito,sans-serif;fill:var(--ink)">${cy.cycDay}</text></svg>`;
+  let big,sub='',phase,note='';
+  const nIn=cy.next?inD(cy.next):null,oIn=cy.ovNext?inD(cy.ovNext):null;
+  if(cy.onToday){const runStart=[...cy.starts].reverse().find(k=>k<=dk(t));const pdn=Math.round((t-pd(runStart))/864e5)+1;big=`Period day ${pdn}`;phase='Period';sub=`Usually lasts about ${cy.plen} days.`}
+  else if(cy.late>0){big=`Period is ${cy.late} day${cy.late>1?'s':''} late`;phase='Late';sub=`It was expected on ${fd(cy.due)}. Cycles can vary, so tap the button when it starts.`}
+  else if(nIn===0){big='Period expected today';phase='Expected'}
+  else if(nIn!=null&&nIn<=3){big=`Period in ${nIn} day${nIn>1?'s':''}`;phase='Before your period';sub=`Expected ${fd(cy.next)}.`}
+  else if(oIn===0){big='Ovulation day (estimate)';phase='Ovulation';sub=`Next period in ${nIn} days (${fd(cy.next)}).`}
+  else if(oIn!=null&&oIn>0&&oIn<=5){big=`Ovulation in ${oIn} day${oIn>1?'s':''}`;phase='Fertile window';sub=`Expected around ${fd(cy.ovNext)}. Next period in ${nIn} days.`}
+  else{big=`Period in ${nIn} days`;phase=day<ovDay?'Follicular phase':'Luteal phase';sub=`Expected ${fd(cy.next)}.${oIn!=null&&oIn>0?` Ovulation in ${oIn} days.`:''}`}
+  if(nIn!=null&&nIn>=0&&nIn<=2)note='Your migraine-prone days are starting: 2 days before to 3 days after your period starts. Drink water, sleep well and keep Rizaliv close.';
+  else if(cy.onToday&&Math.round((t-pd([...cy.starts].reverse().find(k=>k<=dk(t))))/864e5)<=2)note='First days of your period are migraine-prone days for many people. Be gentle with yourself.';
+  if(!cy.known)sub+=' (Predictions get better after two periods.)';
+  $('#cyc').innerHTML=`<div class="cyw">${ring}<div><p class="big">${esc(big)}</p><span class="cyp">${esc(phase)}</span><p class="sub mute">${esc(sub)}</p></div></div>${note?`<p class="cynote">${esc(note)}</p>`:''}
+    <p class="mute" style="margin:10px 0 0;font-size:13px"><span style="color:#e0778b">●</span> period · <span style="color:#6cbfa5">●</span> fertile window · <span style="color:#c9a05a">●</span> ovulation (estimate) · cycle about ${L} days</p>`+btns}
 /* monthly recap */
 let rcMonth=(()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth()-(t.getDate()<=7?1:0),1)})();
 function recapOf(y,m){const n=new Date(y,m+1,0).getDate(),ks=[...Array(n)].map((_,i)=>dk(new Date(y,m,i+1)));const {pain}=dayMap();
